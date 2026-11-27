@@ -1264,6 +1264,18 @@ protected override bool WasCanceled { protected get; }
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 ### Methods
 
+<a name='DiGi.Core.Classes.CancelableBackgroundTask.CancelRun()'></a>
+
+## CancelableBackgroundTask\.CancelRun\(\) Method
+
+Ends the current run as canceled from inside it: the run's own cancellation source is cancelled, so the run completes as [Canceled](DiGi.Core.Enums.md#DiGi.Core.Enums.CancelableBackgroundTaskStatus.Canceled 'DiGi\.Core\.Enums\.CancelableBackgroundTaskStatus\.Canceled') with no [Exception](DiGi.Core.Classes.md#DiGi.Core.Classes.BackgroundTask.Exception 'DiGi\.Core\.Classes\.BackgroundTask\.Exception') once [ExecuteAsync\(CancellationToken\)](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.ExecuteAsync(System.Threading.CancellationToken) 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.ExecuteAsync\(System\.Threading\.CancellationToken\)') returns\.
+
+For a run the operator declined before it did any work, such as a cancelled options dialog: returning false alone reads as a refusal and is wrapped in a [BackgroundTaskFailureException](DiGi.Core.Classes.md#DiGi.Core.Classes.BackgroundTaskFailureException 'DiGi\.Core\.Classes\.BackgroundTaskFailureException'), which a host logs as a failure (DiGi-Organization/DiGi.GIS.PostgreSQL.UI#61). Call it and then return; the [Canceled](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.Canceled 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.Canceled') event is not raised, as it is only for a stop requested from outside. Outside a run it does nothing.
+
+```csharp
+protected void CancelRun();
+```
+
 <a name='DiGi.Core.Classes.CancelableBackgroundTask.Cleanup()'></a>
 
 ## CancelableBackgroundTask\.Cleanup\(\) Method
