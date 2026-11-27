@@ -249,6 +249,22 @@ namespace DiGi.Core.Classes
         protected abstract Task<bool> ExecuteAsync(CancellationToken token);
 
         /// <summary>
+        /// Ends the current run as canceled from inside it: the run's own cancellation source is cancelled, so the run completes as <see cref="CancelableBackgroundTaskStatus.Canceled"/> with no <see cref="BackgroundTask.Exception"/> once <see cref="ExecuteAsync(CancellationToken)"/> returns.
+        /// <para>For a run the operator declined before it did any work, such as a cancelled options dialog: returning false alone reads as a refusal and is wrapped in a <see cref="BackgroundTaskFailureException"/>, which a host logs as a failure (DiGi-Organization/DiGi.GIS.PostgreSQL.UI#61). Call it and then return; the <see cref="Canceled"/> event is not raised, as it is only for a stop requested from outside. Outside a run it does nothing.</para>
+        /// </summary>
+        protected void CancelRun()
+        {
+            CancellationTokenSource? cancellationTokenSource_Temp;
+
+            lock (lockObject)
+            {
+                cancellationTokenSource_Temp = cancellationTokenSource;
+            }
+
+            cancellationTokenSource_Temp?.Cancel();
+        }
+
+        /// <summary>
         /// Raises the Canceled event.
         /// </summary>
         protected virtual void OnCanceled() => Canceled?.Invoke(this, EventArgs.Empty);
