@@ -1,6 +1,5 @@
 using DiGi.Core.Interfaces;
 using System;
-using System.Collections.Generic;
 using System.Globalization;
 using System.Text.Json.Nodes;
 
@@ -20,7 +19,7 @@ namespace DiGi.Core
                 return Constants.UniqueId.Null;
             }
 
-            return UniqueHash(value).ToString(CultureInfo.CurrentCulture);
+            return UniqueHash(value).ToString(CultureInfo.InvariantCulture);
         }
 
         /// <summary>
@@ -405,7 +404,7 @@ namespace DiGi.Core
                 return Constants.UniqueId.Null;
             }
 
-            return UniqueHash(value).ToString(CultureInfo.CurrentCulture);
+            return UniqueHash(value).ToString(CultureInfo.InvariantCulture);
         }
 
         /// <summary>
@@ -490,7 +489,7 @@ namespace DiGi.Core
                     return uniqueId;
                 }
             }
-            return UniqueHash(value).ToString(CultureInfo.CurrentCulture);
+            return UniqueHash(value).ToString(CultureInfo.InvariantCulture);
         }
 
         /// <summary>

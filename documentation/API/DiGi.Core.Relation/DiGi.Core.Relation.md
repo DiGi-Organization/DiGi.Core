@@ -39,8 +39,6 @@ The reference, or `null` if the segments do not describe one\.
 
 ## Modify Class
 
-Provides methods for modifying relations\.
-
 ```csharp
 public static class Modify
 ```
@@ -86,8 +84,6 @@ True if the reference was successfully removed; otherwise, false\.
 <a name='DiGi.Core.Relation.Query'></a>
 
 ## Query Class
-
-Provides methods for querying relations\.
 
 ```csharp
 public static class Query

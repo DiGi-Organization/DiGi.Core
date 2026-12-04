@@ -9,10 +9,19 @@
 
 Defines the access level for a parameter\.
 
+Stored as an integer by `ExternalParameterDefinition`, so [Undefined](DiGi.Core.Parameter.Enums.md#DiGi.Core.Parameter.Enums.AccessType.Undefined 'DiGi\.Core\.Parameter\.Enums\.AccessType\.Undefined') is `-1` and the
+            members after it keep their values ([Read](DiGi.Core.Parameter.Enums.md#DiGi.Core.Parameter.Enums.AccessType.Read 'DiGi\.Core\.Parameter\.Enums\.AccessType\.Read') = 0, [Write](DiGi.Core.Parameter.Enums.md#DiGi.Core.Parameter.Enums.AccessType.Write 'DiGi\.Core\.Parameter\.Enums\.AccessType\.Write') = 1, [ReadWrite](DiGi.Core.Parameter.Enums.md#DiGi.Core.Parameter.Enums.AccessType.ReadWrite 'DiGi\.Core\.Parameter\.Enums\.AccessType\.ReadWrite') = 2).
+
 ```csharp
 public enum AccessType
 ```
 ### Fields
+
+<a name='DiGi.Core.Parameter.Enums.AccessType.Undefined'></a>
+
+`Undefined` -1
+
+Undefined access; neither readable nor writable\.
 
 <a name='DiGi.Core.Parameter.Enums.AccessType.Read'></a>
 

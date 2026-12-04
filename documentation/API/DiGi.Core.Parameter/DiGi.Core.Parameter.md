@@ -7,8 +7,6 @@
 
 ## Create Class
 
-Provides factory methods for creating parameter\-related objects\.
-
 ```csharp
 public static class Create
 ```

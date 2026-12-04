@@ -97,7 +97,7 @@ Derived
 ↳ [ConfigurationFileWatcher](DiGi.Core.IO.FileWatcher.Classes.md#DiGi.Core.IO.FileWatcher.Classes.ConfigurationFileWatcher 'DiGi\.Core\.IO\.FileWatcher\.Classes\.ConfigurationFileWatcher')  
 ↳ [FileWatcher&lt;TFile&gt;](DiGi.Core.IO.FileWatcher.Classes.md#DiGi.Core.IO.FileWatcher.Classes.FileWatcher_TFile_ 'DiGi\.Core\.IO\.FileWatcher\.Classes\.FileWatcher\<TFile\>')
 
-Implements [System\.IDisposable](https://learn.microsoft.com/en-us/dotnet/api/system.idisposable 'System\.IDisposable'), [DiGi\.Core\.IO\.Interfaces\.IIOObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.iioobject 'DiGi\.Core\.IO\.Interfaces\.IIOObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+Implements [System\.IDisposable](https://learn.microsoft.com/en-us/dotnet/api/system.idisposable 'System\.IDisposable'), [IIOObject](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IIOObject 'DiGi\.Core\.IO\.Interfaces\.IIOObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
 ### Constructors
 
 <a name='DiGi.Core.IO.FileWatcher.Classes.FileWatcher.FileWatcher(string,double)'></a>
@@ -223,6 +223,34 @@ The encoding to use when reading the file\.
 #### Returns
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 The content of the file as a string\.
+### Events
+
+<a name='DiGi.Core.IO.FileWatcher.Classes.FileWatcher.ContentChanged'></a>
+
+## FileWatcher\.ContentChanged Event
+
+Occurs when the watched file's content hash changes; the argument is the new content\.
+
+```csharp
+public event EventHandler<byte[]>? ContentChanged;
+```
+
+#### Event Type
+[System\.EventHandler&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.eventhandler-1 'System\.EventHandler\`1')[System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.eventhandler-1 'System\.EventHandler\`1')
+
+<a name='DiGi.Core.IO.FileWatcher.Classes.FileWatcher.Error'></a>
+
+## FileWatcher\.Error Event
+
+Occurs when a periodic check fails \(the file cannot be read, or a [ContentChanged](DiGi.Core.IO.FileWatcher.Classes.md#DiGi.Core.IO.FileWatcher.Classes.FileWatcher.ContentChanged 'DiGi\.Core\.IO\.FileWatcher\.Classes\.FileWatcher\.ContentChanged') handler throws\)\.
+The watcher keeps running; DiGi\.Core\.IO has no logger, so the host subscribes and logs the exception\.
+
+```csharp
+public event EventHandler<Exception>? Error;
+```
+
+#### Event Type
+[System\.EventHandler&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.eventhandler-1 'System\.EventHandler\`1')[System\.Exception](https://learn.microsoft.com/en-us/dotnet/api/system.exception 'System\.Exception')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.eventhandler-1 'System\.EventHandler\`1')
 
 <a name='DiGi.Core.IO.FileWatcher.Classes.FileWatcher_TFile_'></a>
 
@@ -281,3 +309,18 @@ public TFile? File { get; }
 
 #### Property Value
 [TFile](DiGi.Core.IO.FileWatcher.Classes.md#DiGi.Core.IO.FileWatcher.Classes.FileWatcher_TFile_.TFile 'DiGi\.Core\.IO\.FileWatcher\.Classes\.FileWatcher\<TFile\>\.TFile')
+### Methods
+
+<a name='DiGi.Core.IO.FileWatcher.Classes.FileWatcher_TFile_.CreateFile()'></a>
+
+## FileWatcher\<TFile\>\.CreateFile\(\) Method
+
+Creates the file object for the watched path; called by [File](DiGi.Core.IO.FileWatcher.Classes.md#DiGi.Core.IO.FileWatcher.Classes.FileWatcher_TFile_.File 'DiGi\.Core\.IO\.FileWatcher\.Classes\.FileWatcher\<TFile\>\.File') when no file is cached, i\.e\. on first access and after the content changes\.
+
+```csharp
+protected abstract TFile CreateFile();
+```
+
+#### Returns
+[TFile](DiGi.Core.IO.FileWatcher.Classes.md#DiGi.Core.IO.FileWatcher.Classes.FileWatcher_TFile_.TFile 'DiGi\.Core\.IO\.FileWatcher\.Classes\.FileWatcher\<TFile\>\.TFile')  
+The file object for the watched path\.

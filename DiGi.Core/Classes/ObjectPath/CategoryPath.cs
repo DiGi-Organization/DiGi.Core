@@ -45,6 +45,11 @@ namespace DiGi.Core.Classes
         {
         }
 
+        /// <summary>
+        /// Creates a single-segment <see cref="CategoryPath"/>.
+        /// </summary>
+        /// <param name="name">The name of the segment.</param>
+        /// <returns>A new <see cref="CategoryPath"/> with the single segment <paramref name="name"/>.</returns>
         protected override CategoryPath Create(string name)
         {
             return new CategoryPath(name);

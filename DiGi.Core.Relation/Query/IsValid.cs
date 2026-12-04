@@ -3,7 +3,6 @@ using DiGi.Core.Relation.Interfaces;
 
 namespace DiGi.Core.Relation
 {
-    /// <summary>Provides methods for querying relations.</summary>
     public static partial class Query
     {
         /// <summary>Determines whether the relation is valid for the specified type and side.</summary>

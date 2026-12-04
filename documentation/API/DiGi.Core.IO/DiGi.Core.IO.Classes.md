@@ -23,7 +23,7 @@ The type of object that can be serialized within the archive\.
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → Archive\<TSerializableObject\>
 
-Implements [DiGi\.Core\.IO\.Interfaces\.IArchive](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.iarchive 'DiGi\.Core\.IO\.Interfaces\.IArchive'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.IO\.Interfaces\.IIOObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.iioobject 'DiGi\.Core\.IO\.Interfaces\.IIOObject')
+Implements [IArchive](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IArchive 'DiGi\.Core\.IO\.Interfaces\.IArchive'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [IIOObject](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IIOObject 'DiGi\.Core\.IO\.Interfaces\.IIOObject')
 ### Constructors
 
 <a name='DiGi.Core.IO.Classes.Archive_TSerializableObject_.Archive(byte[])'></a>
@@ -88,7 +88,7 @@ Gets or sets the raw bytes contained within the archive\.
 public byte[]? Bytes { get; }
 ```
 
-Implements [Bytes](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.iarchive.bytes 'DiGi\.Core\.IO\.Interfaces\.IArchive\.Bytes')
+Implements [Bytes](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IArchive.Bytes 'DiGi\.Core\.IO\.Interfaces\.IArchive\.Bytes')
 
 #### Property Value
 [System\.Byte](https://learn.microsoft.com/en-us/dotnet/api/system.byte 'System\.Byte')[\[\]](https://learn.microsoft.com/en-us/dotnet/api/system.array 'System\.Array')
@@ -105,7 +105,7 @@ public sealed class FileFilter : DiGi.Core.Classes.SerializableObject, DiGi.Core
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → FileFilter
 
-Implements [DiGi\.Core\.IO\.Interfaces\.IIOObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.iioobject 'DiGi\.Core\.IO\.Interfaces\.IIOObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+Implements [IIOObject](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IIOObject 'DiGi\.Core\.IO\.Interfaces\.IIOObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
 ### Constructors
 
 <a name='DiGi.Core.IO.Classes.FileFilter.FileFilter(DiGi.Core.IO.Classes.FileFilter)'></a>
@@ -258,6 +258,137 @@ public override string ToString();
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
 A string representation of the current object\.
 
+<a name='DiGi.Core.IO.Classes.MetadataStorage'></a>
+
+## MetadataStorage Class
+
+Serializable container, stored under a fixed GUID, that holds at most one [IMetadata](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IMetadata 'DiGi\.Core\.IO\.Interfaces\.IMetadata') object per metadata type\.
+
+```csharp
+internal sealed class MetadataStorage : DiGi.Core.Classes.GuidObject, System.Collections.Generic.IEnumerable<DiGi.Core.IO.Interfaces.IMetadata>, System.Collections.IEnumerable, DiGi.Core.IO.Interfaces.IIOObject, DiGi.Core.Interfaces.IObject
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.UniqueObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.uniqueobject 'DiGi\.Core\.Classes\.UniqueObject') → [DiGi\.Core\.Classes\.GuidObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.guidobject 'DiGi\.Core\.Classes\.GuidObject') → MetadataStorage
+
+Implements [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[IMetadata](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IMetadata 'DiGi\.Core\.IO\.Interfaces\.IMetadata')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1'), [System\.Collections\.IEnumerable](https://learn.microsoft.com/en-us/dotnet/api/system.collections.ienumerable 'System\.Collections\.IEnumerable'), [IIOObject](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IIOObject 'DiGi\.Core\.IO\.Interfaces\.IIOObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+### Constructors
+
+<a name='DiGi.Core.IO.Classes.MetadataStorage.MetadataStorage()'></a>
+
+## MetadataStorage\(\) Constructor
+
+Initializes a new, empty instance of the [MetadataStorage](DiGi.Core.IO.Classes.md#DiGi.Core.IO.Classes.MetadataStorage 'DiGi\.Core\.IO\.Classes\.MetadataStorage') class with the fixed metadata storage GUID\.
+
+```csharp
+public MetadataStorage();
+```
+
+<a name='DiGi.Core.IO.Classes.MetadataStorage.MetadataStorage(DiGi.Core.IO.Classes.MetadataStorage)'></a>
+
+## MetadataStorage\(MetadataStorage\) Constructor
+
+Initializes a new instance of the [MetadataStorage](DiGi.Core.IO.Classes.md#DiGi.Core.IO.Classes.MetadataStorage 'DiGi\.Core\.IO\.Classes\.MetadataStorage') class with the fixed metadata storage GUID, holding the same metadata objects as another instance \(not cloned\)\.
+
+```csharp
+public MetadataStorage(DiGi.Core.IO.Classes.MetadataStorage? metadataStorage);
+```
+#### Parameters
+
+<a name='DiGi.Core.IO.Classes.MetadataStorage.MetadataStorage(DiGi.Core.IO.Classes.MetadataStorage).metadataStorage'></a>
+
+`metadataStorage` [MetadataStorage](DiGi.Core.IO.Classes.md#DiGi.Core.IO.Classes.MetadataStorage 'DiGi\.Core\.IO\.Classes\.MetadataStorage')
+
+The instance to copy the metadata from\.
+
+<a name='DiGi.Core.IO.Classes.MetadataStorage.MetadataStorage(System.Text.Json.Nodes.JsonObject)'></a>
+
+## MetadataStorage\(JsonObject\) Constructor
+
+Initializes a new instance of the [MetadataStorage](DiGi.Core.IO.Classes.md#DiGi.Core.IO.Classes.MetadataStorage 'DiGi\.Core\.IO\.Classes\.MetadataStorage') class from a JSON object\.
+
+```csharp
+public MetadataStorage(System.Text.Json.Nodes.JsonObject? jsonObject);
+```
+#### Parameters
+
+<a name='DiGi.Core.IO.Classes.MetadataStorage.MetadataStorage(System.Text.Json.Nodes.JsonObject).jsonObject'></a>
+
+`jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
+
+The JSON object to deserialize from\.
+### Properties
+
+<a name='DiGi.Core.IO.Classes.MetadataStorage.Metadatas'></a>
+
+## MetadataStorage\.Metadatas Property
+
+Gets or sets the stored metadata objects\.
+
+Getting returns a new array; setting replaces all stored metadata, keeping the last object of each type and skipping null entries.
+
+```csharp
+public System.Collections.Generic.IEnumerable<DiGi.Core.IO.Interfaces.IMetadata> Metadatas { get; set; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[IMetadata](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IMetadata 'DiGi\.Core\.IO\.Interfaces\.IMetadata')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
+### Methods
+
+<a name='DiGi.Core.IO.Classes.MetadataStorage.GetEnumerator()'></a>
+
+## MetadataStorage\.GetEnumerator\(\) Method
+
+Returns an enumerator over a snapshot of the stored metadata objects\.
+
+```csharp
+public System.Collections.Generic.IEnumerator<DiGi.Core.IO.Interfaces.IMetadata> GetEnumerator();
+```
+
+Implements [GetEnumerator\(\)](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1.getenumerator 'System\.Collections\.Generic\.IEnumerable\`1\.GetEnumerator'), [GetEnumerator\(\)](https://learn.microsoft.com/en-us/dotnet/api/system.collections.ienumerable.getenumerator 'System\.Collections\.IEnumerable\.GetEnumerator')
+
+#### Returns
+[System\.Collections\.Generic\.IEnumerator&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerator-1 'System\.Collections\.Generic\.IEnumerator\`1')[IMetadata](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IMetadata 'DiGi\.Core\.IO\.Interfaces\.IMetadata')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerator-1 'System\.Collections\.Generic\.IEnumerator\`1')  
+An enumerator over the stored metadata objects\.
+
+<a name='DiGi.Core.IO.Classes.MetadataStorage.GetMetadata_TMetadata_()'></a>
+
+## MetadataStorage\.GetMetadata\<TMetadata\>\(\) Method
+
+Gets the stored metadata object whose type is exactly [TMetadata](DiGi.Core.IO.Classes.md#DiGi.Core.IO.Classes.MetadataStorage.GetMetadata_TMetadata_().TMetadata 'DiGi\.Core\.IO\.Classes\.MetadataStorage\.GetMetadata\<TMetadata\>\(\)\.TMetadata')\.
+
+```csharp
+public TMetadata? GetMetadata<TMetadata>()
+    where TMetadata : DiGi.Core.IO.Interfaces.IMetadata;
+```
+#### Type parameters
+
+<a name='DiGi.Core.IO.Classes.MetadataStorage.GetMetadata_TMetadata_().TMetadata'></a>
+
+`TMetadata`
+
+The metadata type to look up\.
+
+#### Returns
+[TMetadata](DiGi.Core.IO.Classes.md#DiGi.Core.IO.Classes.MetadataStorage.GetMetadata_TMetadata_().TMetadata 'DiGi\.Core\.IO\.Classes\.MetadataStorage\.GetMetadata\<TMetadata\>\(\)\.TMetadata')  
+The stored metadata object, or the default value when none of that exact type is stored\.
+
+<a name='DiGi.Core.IO.Classes.MetadataStorage.SetMetadata(DiGi.Core.IO.Interfaces.IMetadata)'></a>
+
+## MetadataStorage\.SetMetadata\(IMetadata\) Method
+
+Stores the specified metadata object, replacing any stored object of the same type; does nothing when [metadata](DiGi.Core.IO.Classes.md#DiGi.Core.IO.Classes.MetadataStorage.SetMetadata(DiGi.Core.IO.Interfaces.IMetadata).metadata 'DiGi\.Core\.IO\.Classes\.MetadataStorage\.SetMetadata\(DiGi\.Core\.IO\.Interfaces\.IMetadata\)\.metadata') is null\.
+
+```csharp
+public void SetMetadata(DiGi.Core.IO.Interfaces.IMetadata? metadata);
+```
+#### Parameters
+
+<a name='DiGi.Core.IO.Classes.MetadataStorage.SetMetadata(DiGi.Core.IO.Interfaces.IMetadata).metadata'></a>
+
+`metadata` [IMetadata](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IMetadata 'DiGi\.Core\.IO\.Interfaces\.IMetadata')
+
+The metadata object to store\.
+
 <a name='DiGi.Core.IO.Classes.Report'></a>
 
 ## Report Class
@@ -270,7 +401,7 @@ public sealed class Report : DiGi.Core.IO.Interfaces.IIOObject, DiGi.Core.Interf
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → Report
 
-Implements [DiGi\.Core\.IO\.Interfaces\.IIOObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.iioobject 'DiGi\.Core\.IO\.Interfaces\.IIOObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
+Implements [IIOObject](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IIOObject 'DiGi\.Core\.IO\.Interfaces\.IIOObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject')
 ### Constructors
 
 <a name='DiGi.Core.IO.Classes.Report.Report()'></a>

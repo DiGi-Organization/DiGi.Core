@@ -32,34 +32,55 @@ namespace DiGi.Core
             {
                 case NumberComparisonType.Equals:
                     if (double.IsNaN(value_1) && double.IsNaN(value_2))
+                    {
                         return true;
+                    }
+
                     if (double.IsNaN(value_1) || double.IsNaN(value_2))
+                    {
                         return false;
+                    }
+
                     return value_1.AlmostEquals(value_2, tolerance);
 
                 case NumberComparisonType.Greater:
                     if (double.IsNaN(value_1) || double.IsNaN(value_2))
+                    {
                         return false;
+                    }
+
                     return value_1 > value_2 - tolerance;
 
                 case NumberComparisonType.GreaterOrEquals:
                     if (double.IsNaN(value_1) || double.IsNaN(value_2))
+                    {
                         return false;
+                    }
+
                     return value_1 >= value_2 - tolerance;
 
                 case NumberComparisonType.Less:
                     if (double.IsNaN(value_1) || double.IsNaN(value_2))
+                    {
                         return false;
+                    }
+
                     return value_1 < value_2 + tolerance;
 
                 case NumberComparisonType.LessOrEquals:
                     if (double.IsNaN(value_1) || double.IsNaN(value_2))
+                    {
                         return false;
+                    }
+
                     return value_1 <= value_2 + tolerance;
 
                 case NumberComparisonType.NotEquals:
                     if (double.IsNaN(value_1) || double.IsNaN(value_2))
+                    {
                         return false;
+                    }
+
                     return !value_1.AlmostEquals(value_2, tolerance);
             }
 
@@ -199,7 +220,9 @@ namespace DiGi.Core
         public static List<bool>? Compare(this IEnumerable<double>? values, double value, NumberComparisonType numberComparisonType)
         {
             if (values == null)
+            {
                 return null;
+            }
 
             List<bool> result = [];
             foreach (double value_Temp in values)

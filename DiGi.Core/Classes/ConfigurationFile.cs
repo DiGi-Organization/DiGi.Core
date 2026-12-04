@@ -112,7 +112,7 @@ namespace DiGi.Core.Classes
                 return Remove(name);
             }
 
-            dictionary[name.Trim()] = string.Format(CultureInfo.CurrentCulture, "\"{0}\"", value);
+            dictionary[name.Trim()] = string.Format(CultureInfo.InvariantCulture, "\"{0}\"", value);
             return true;
         }
 
@@ -162,7 +162,7 @@ namespace DiGi.Core.Classes
                 return Remove(name);
             }
 
-            dictionary[name.Trim()] = (value?.ToString(CultureInfo.CurrentCulture) ?? string.Empty);
+            dictionary[name.Trim()] = (value?.ToString(CultureInfo.InvariantCulture) ?? string.Empty);
             return true;
         }
 
@@ -207,7 +207,7 @@ namespace DiGi.Core.Classes
             bool result = dictionary.ContainsKey(name_Temp);
             if (!caseSensitive)
             {
-                return dictionary.TryGetFirstKey(name_Temp, out _, x => x?.ToUpper(CultureInfo.CurrentCulture));
+                return dictionary.TryGetFirstKey(name_Temp, out _, x => x?.ToUpperInvariant());
             }
 
             return result;
@@ -301,7 +301,7 @@ namespace DiGi.Core.Classes
 
             foreach (string line in lines)
             {
-                int index = line.IndexOf("=", StringComparison.CurrentCulture);
+                int index = line.IndexOf('=');
                 if (index == -1)
                 {
                     continue;
@@ -310,7 +310,7 @@ namespace DiGi.Core.Classes
                 string name = line.Substring(0, index);
                 string text = line.Substring(index + 1);
 
-                if (text.StartsWith("\"", StringComparison.CurrentCulture) && text.EndsWith("\"", StringComparison.CurrentCulture))
+                if (text.StartsWith("\"", StringComparison.Ordinal) && text.EndsWith("\"", StringComparison.Ordinal))
                 {
                     text = text.Substring(1, text.Length - 2);
                 }
@@ -365,7 +365,7 @@ namespace DiGi.Core.Classes
                     return false;
                 }
 
-                if (!dictionary.TryGetFirstKey(name_Temp, out string? key, x => x?.ToUpper(CultureInfo.CurrentCulture)) || string.IsNullOrWhiteSpace(key))
+                if (!dictionary.TryGetFirstKey(name_Temp, out string? key, x => x?.ToUpperInvariant()) || string.IsNullOrWhiteSpace(key))
                 {
                     return false;
                 }
@@ -376,7 +376,7 @@ namespace DiGi.Core.Classes
                 }
             }
 
-            if (text.StartsWith("\"", StringComparison.CurrentCulture) && text.EndsWith("\"", StringComparison.CurrentCulture))
+            if (text.StartsWith("\"", StringComparison.Ordinal) && text.EndsWith("\"", StringComparison.Ordinal))
             {
                 text = text.Substring(1, text.Length - 2);
             }
@@ -405,7 +405,7 @@ namespace DiGi.Core.Classes
             List<string> lines = [];
             foreach (KeyValuePair<string, string> keyValuePair in dictionary)
             {
-                lines.Add(string.Format(CultureInfo.CurrentCulture, "{0}={1}", keyValuePair.Key, keyValuePair.Value));
+                lines.Add(string.Format(CultureInfo.InvariantCulture, "{0}={1}", keyValuePair.Key, keyValuePair.Value));
             }
 
             System.IO.File.WriteAllLines(path, lines);

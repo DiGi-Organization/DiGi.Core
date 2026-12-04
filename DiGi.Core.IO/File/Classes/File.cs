@@ -221,6 +221,10 @@ namespace DiGi.Core.IO.File.Classes
             metadataStorage.SetMetadata(metadata);
         }
 
+        /// <summary>
+        /// Releases the resources used by the file; marks it disposed on the first call. Derived classes override it to release their own resources.
+        /// </summary>
+        /// <param name="disposing">true when called from <see cref="Dispose()"/>; false when called from a finalizer.</param>
         protected virtual void Dispose(bool disposing)
         {
             if (!disposed)

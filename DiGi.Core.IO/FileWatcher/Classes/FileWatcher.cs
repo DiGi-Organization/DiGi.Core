@@ -43,7 +43,16 @@ namespace DiGi.Core.IO.FileWatcher.Classes
             timer.Enabled = true;
         }
 
+        /// <summary>
+        /// Occurs when the watched file's content hash changes; the argument is the new content.
+        /// </summary>
         public event EventHandler<byte[]>? ContentChanged;
+
+        /// <summary>
+        /// Occurs when a periodic check fails (the file cannot be read, or a <see cref="ContentChanged"/> handler throws).
+        /// The watcher keeps running; DiGi.Core.IO has no logger, so the host subscribes and logs the exception.
+        /// </summary>
+        public event EventHandler<Exception>? Error;
 
         /// <summary>
         /// Gets the raw bytes of the file content.
@@ -169,8 +178,7 @@ namespace DiGi.Core.IO.FileWatcher.Classes
             }
             catch (Exception exception)
             {
-                // Log error in your CAD/BIM console (e.g., RhinoApp.WriteLine or Rhino.Runtime.HostUtils.ExceptionReport)
-                System.Diagnostics.Debug.WriteLine($"Error checking file: {exception.Message}");
+                Error?.Invoke(this, exception);
             }
         }
 
@@ -238,6 +246,10 @@ namespace DiGi.Core.IO.FileWatcher.Classes
             }
         }
 
+        /// <summary>
+        /// Creates the file object for the watched path; called by <see cref="File"/> when no file is cached, i.e. on first access and after the content changes.
+        /// </summary>
+        /// <returns>The file object for the watched path.</returns>
         protected abstract TFile CreateFile();
 
         private void FileWatcher_ContentChanged(object sender, byte[] e)

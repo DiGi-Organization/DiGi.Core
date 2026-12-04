@@ -2,9 +2,6 @@
 
 namespace DiGi.Core
 {
-    /// <summary>
-    /// Provides global settings and managers for the DiGi.Core library.
-    /// </summary>
     public static partial class Settings
     {
         /// <summary>

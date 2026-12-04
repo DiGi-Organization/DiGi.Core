@@ -3,6 +3,74 @@
 ## DiGi\.Core\.Interfaces Namespace
 ### Interfaces
 
+<a name='DiGi.Core.Interfaces.IAddress'></a>
+
+## IAddress Interface
+
+Location described by a postal address\.
+
+```csharp
+public interface IAddress : DiGi.Core.Interfaces.ILocation, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
+```
+
+Derived  
+↳ [Address](DiGi.Core.Classes.md#DiGi.Core.Classes.Address 'DiGi\.Core\.Classes\.Address')
+
+Implements [ILocation](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ILocation 'DiGi\.Core\.Interfaces\.ILocation'), [ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>')[ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>'), [ICloneableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [IObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IObject 'DiGi\.Core\.Interfaces\.IObject')
+### Properties
+
+<a name='DiGi.Core.Interfaces.IAddress.City'></a>
+
+## IAddress\.City Property
+
+Gets the city of the address, or null when it is not set\.
+
+```csharp
+string? City { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Core.Interfaces.IAddress.CountryCode'></a>
+
+## IAddress\.CountryCode Property
+
+Gets the code of the country of the address\.
+
+```csharp
+DiGi.Core.Enums.CountryCode CountryCode { get; }
+```
+
+#### Property Value
+[CountryCode](DiGi.Core.Enums.md#DiGi.Core.Enums.CountryCode 'DiGi\.Core\.Enums\.CountryCode')
+
+<a name='DiGi.Core.Interfaces.IAddress.PostalCode'></a>
+
+## IAddress\.PostalCode Property
+
+Gets the postal code of the address, or null when it is not set\.
+
+```csharp
+string? PostalCode { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Core.Interfaces.IAddress.Street'></a>
+
+## IAddress\.Street Property
+
+Gets the street part of the address, or null when it is not set\.
+
+```csharp
+string? Street { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
 <a name='DiGi.Core.Interfaces.IBackgroundTask'></a>
 
 ## IBackgroundTask Interface
@@ -260,7 +328,10 @@ Derived
 ↳ [UniquePropertyReference&lt;UUniquePropertyReference&gt;](DiGi.Core.Classes.md#DiGi.Core.Classes.UniquePropertyReference_UUniquePropertyReference_ 'DiGi\.Core\.Classes\.UniquePropertyReference\<UUniquePropertyReference\>')  
 ↳ [UniqueReference](DiGi.Core.Classes.md#DiGi.Core.Classes.UniqueReference 'DiGi\.Core\.Classes\.UniqueReference')  
 ↳ [UniqueResult](DiGi.Core.Classes.md#DiGi.Core.Classes.UniqueResult 'DiGi\.Core\.Classes\.UniqueResult')  
+↳ [IAddress](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IAddress 'DiGi\.Core\.Interfaces\.IAddress')  
 ↳ [ICloneableObject&lt;TCloneableObject&gt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>')  
+↳ [ICluster](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICluster 'DiGi\.Core\.Interfaces\.ICluster')  
+↳ [ICluster&lt;T&gt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICluster_T_ 'DiGi\.Core\.Interfaces\.ICluster\<T\>')  
 ↳ [ICoordinates](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICoordinates 'DiGi\.Core\.Interfaces\.ICoordinates')  
 ↳ [IGuidModel](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IGuidModel 'DiGi\.Core\.Interfaces\.IGuidModel')  
 ↳ [IGuidObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IGuidObject 'DiGi\.Core\.Interfaces\.IGuidObject')  
@@ -328,6 +399,9 @@ Derived
 ↳ [UniquePropertyReference&lt;UUniquePropertyReference&gt;](DiGi.Core.Classes.md#DiGi.Core.Classes.UniquePropertyReference_UUniquePropertyReference_ 'DiGi\.Core\.Classes\.UniquePropertyReference\<UUniquePropertyReference\>')  
 ↳ [UniqueReference](DiGi.Core.Classes.md#DiGi.Core.Classes.UniqueReference 'DiGi\.Core\.Classes\.UniqueReference')  
 ↳ [UniqueResult](DiGi.Core.Classes.md#DiGi.Core.Classes.UniqueResult 'DiGi\.Core\.Classes\.UniqueResult')  
+↳ [IAddress](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IAddress 'DiGi\.Core\.Interfaces\.IAddress')  
+↳ [ICluster](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICluster 'DiGi\.Core\.Interfaces\.ICluster')  
+↳ [ICluster&lt;T&gt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICluster_T_ 'DiGi\.Core\.Interfaces\.ICluster\<T\>')  
 ↳ [ICoordinates](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICoordinates 'DiGi\.Core\.Interfaces\.ICoordinates')  
 ↳ [IGuidModel](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IGuidModel 'DiGi\.Core\.Interfaces\.IGuidModel')  
 ↳ [IGuidObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IGuidObject 'DiGi\.Core\.Interfaces\.IGuidObject')  
@@ -366,6 +440,69 @@ TCloneableObject? Clone();
 [TCloneableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_.TCloneableObject 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>\.TCloneableObject')  
 A cloned instance of the object\.
 
+<a name='DiGi.Core.Interfaces.ICluster'></a>
+
+## ICluster Interface
+
+Serializable collection of objects grouped by type\.
+
+```csharp
+public interface ICluster : DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
+```
+
+Derived  
+↳ [ICluster&lt;T&gt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICluster_T_ 'DiGi\.Core\.Interfaces\.ICluster\<T\>')
+
+Implements [ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>')[ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>'), [ICloneableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [IObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IObject 'DiGi\.Core\.Interfaces\.IObject')
+### Properties
+
+<a name='DiGi.Core.Interfaces.ICluster.TypeReferences'></a>
+
+## ICluster\.TypeReferences Property
+
+Gets the type references of the object types held in the cluster\.
+
+```csharp
+System.Collections.Generic.List<DiGi.Core.Classes.TypeReference> TypeReferences { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[TypeReference](DiGi.Core.Classes.md#DiGi.Core.Classes.TypeReference 'DiGi\.Core\.Classes\.TypeReference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
+<a name='DiGi.Core.Interfaces.ICluster_T_'></a>
+
+## ICluster\<T\> Interface
+
+Serializable collection of objects of type [T](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICluster_T_.T 'DiGi\.Core\.Interfaces\.ICluster\<T\>\.T') grouped by type\.
+
+```csharp
+public interface ICluster<T> : DiGi.Core.Interfaces.ICluster, DiGi.Core.Interfaces.ISerializableObject, DiGi.Core.Interfaces.ICloneableObject<DiGi.Core.Interfaces.ISerializableObject>, DiGi.Core.Interfaces.ICloneableObject, DiGi.Core.Interfaces.IObject
+    where T : DiGi.Core.Interfaces.ISerializableObject
+```
+#### Type parameters
+
+<a name='DiGi.Core.Interfaces.ICluster_T_.T'></a>
+
+`T`
+
+The type of the held objects\.
+
+Implements [ICluster](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICluster 'DiGi\.Core\.Interfaces\.ICluster'), [ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>')[ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>'), [ICloneableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [IObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IObject 'DiGi\.Core\.Interfaces\.IObject')
+### Properties
+
+<a name='DiGi.Core.Interfaces.ICluster_T_.Objects'></a>
+
+## ICluster\<T\>\.Objects Property
+
+Gets the objects held in the cluster\.
+
+```csharp
+System.Collections.Generic.List<T> Objects { get; }
+```
+
+#### Property Value
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[T](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICluster_T_.T 'DiGi\.Core\.Interfaces\.ICluster\<T\>\.T')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')
+
 <a name='DiGi.Core.Interfaces.IComplexReference'></a>
 
 ## IComplexReference Interface
@@ -380,6 +517,21 @@ Derived
 ↳ [ComplexReference](DiGi.Core.Classes.md#DiGi.Core.Classes.ComplexReference 'DiGi\.Core\.Classes\.ComplexReference')
 
 Implements [IReference](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IReference 'DiGi\.Core\.Interfaces\.IReference'), [IObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IObject 'DiGi\.Core\.Interfaces\.IObject'), [System\.IEquatable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.iequatable-1 'System\.IEquatable\`1')[IReference](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IReference 'DiGi\.Core\.Interfaces\.IReference')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.iequatable-1 'System\.IEquatable\`1')
+
+<a name='DiGi.Core.Interfaces.IConvertOptions'></a>
+
+## IConvertOptions Interface
+
+Options that control a conversion between DiGi objects and another representation\.
+
+```csharp
+public interface IConvertOptions : DiGi.Core.Interfaces.IOptions, DiGi.Core.Interfaces.IObject
+```
+
+Derived  
+↳ [ConvertOptions](DiGi.Core.Classes.md#DiGi.Core.Classes.ConvertOptions 'DiGi\.Core\.Classes\.ConvertOptions')
+
+Implements [IOptions](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IOptions 'DiGi\.Core\.Interfaces\.IOptions'), [IObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IObject 'DiGi\.Core\.Interfaces\.IObject')
 
 <a name='DiGi.Core.Interfaces.ICoordinates'></a>
 
@@ -772,6 +924,7 @@ public interface ILocation : DiGi.Core.Interfaces.ISerializableObject, DiGi.Core
 Derived  
 ↳ [Address](DiGi.Core.Classes.md#DiGi.Core.Classes.Address 'DiGi\.Core\.Classes\.Address')  
 ↳ [Coordinates](DiGi.Core.Classes.md#DiGi.Core.Classes.Coordinates 'DiGi\.Core\.Classes\.Coordinates')  
+↳ [IAddress](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IAddress 'DiGi\.Core\.Interfaces\.IAddress')  
 ↳ [ICoordinates](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICoordinates 'DiGi\.Core\.Interfaces\.ICoordinates')
 
 Implements [ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>')[ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>'), [ICloneableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [IObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IObject 'DiGi\.Core\.Interfaces\.IObject')
@@ -870,11 +1023,15 @@ Derived
 ↳ [UniqueResult](DiGi.Core.Classes.md#DiGi.Core.Classes.UniqueResult 'DiGi\.Core\.Classes\.UniqueResult')  
 ↳ [UniqueResult&lt;T&gt;](DiGi.Core.Classes.md#DiGi.Core.Classes.UniqueResult_T_ 'DiGi\.Core\.Classes\.UniqueResult\<T\>')  
 ↳ [Value&lt;TObject&gt;](DiGi.Core.Classes.md#DiGi.Core.Classes.Value_TObject_ 'DiGi\.Core\.Classes\.Value\<TObject\>')  
+↳ [IAddress](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IAddress 'DiGi\.Core\.Interfaces\.IAddress')  
 ↳ [IBackgroundTask](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IBackgroundTask 'DiGi\.Core\.Interfaces\.IBackgroundTask')  
 ↳ [ICancelableBackgroundTask](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICancelableBackgroundTask 'DiGi\.Core\.Interfaces\.ICancelableBackgroundTask')  
 ↳ [ICloneableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject 'DiGi\.Core\.Interfaces\.ICloneableObject')  
 ↳ [ICloneableObject&lt;TCloneableObject&gt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>')  
+↳ [ICluster](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICluster 'DiGi\.Core\.Interfaces\.ICluster')  
+↳ [ICluster&lt;T&gt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICluster_T_ 'DiGi\.Core\.Interfaces\.ICluster\<T\>')  
 ↳ [IComplexReference](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IComplexReference 'DiGi\.Core\.Interfaces\.IComplexReference')  
+↳ [IConvertOptions](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IConvertOptions 'DiGi\.Core\.Interfaces\.IConvertOptions')  
 ↳ [ICoordinates](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICoordinates 'DiGi\.Core\.Interfaces\.ICoordinates')  
 ↳ [IDescribableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IDescribableObject 'DiGi\.Core\.Interfaces\.IDescribableObject')  
 ↳ [IExternalReference](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IExternalReference 'DiGi\.Core\.Interfaces\.IExternalReference')  
@@ -1070,6 +1227,7 @@ public interface IOptions : DiGi.Core.Interfaces.IObject
 Derived  
 ↳ [ConvertOptions](DiGi.Core.Classes.md#DiGi.Core.Classes.ConvertOptions 'DiGi\.Core\.Classes\.ConvertOptions')  
 ↳ [SerializableOptions](DiGi.Core.Classes.md#DiGi.Core.Classes.SerializableOptions 'DiGi\.Core\.Classes\.SerializableOptions')  
+↳ [IConvertOptions](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IConvertOptions 'DiGi\.Core\.Interfaces\.IConvertOptions')  
 ↳ [ISerializableOptions](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableOptions 'DiGi\.Core\.Interfaces\.ISerializableOptions')
 
 Implements [IObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IObject 'DiGi\.Core\.Interfaces\.IObject')
@@ -1275,6 +1433,9 @@ Derived
 ↳ [UniquePropertyReference&lt;UUniquePropertyReference&gt;](DiGi.Core.Classes.md#DiGi.Core.Classes.UniquePropertyReference_UUniquePropertyReference_ 'DiGi\.Core\.Classes\.UniquePropertyReference\<UUniquePropertyReference\>')  
 ↳ [UniqueReference](DiGi.Core.Classes.md#DiGi.Core.Classes.UniqueReference 'DiGi\.Core\.Classes\.UniqueReference')  
 ↳ [UniqueResult](DiGi.Core.Classes.md#DiGi.Core.Classes.UniqueResult 'DiGi\.Core\.Classes\.UniqueResult')  
+↳ [IAddress](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IAddress 'DiGi\.Core\.Interfaces\.IAddress')  
+↳ [ICluster](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICluster 'DiGi\.Core\.Interfaces\.ICluster')  
+↳ [ICluster&lt;T&gt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICluster_T_ 'DiGi\.Core\.Interfaces\.ICluster\<T\>')  
 ↳ [ICoordinates](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICoordinates 'DiGi\.Core\.Interfaces\.ICoordinates')  
 ↳ [IGuidModel](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IGuidModel 'DiGi\.Core\.Interfaces\.IGuidModel')  
 ↳ [IGuidObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IGuidObject 'DiGi\.Core\.Interfaces\.IGuidObject')  

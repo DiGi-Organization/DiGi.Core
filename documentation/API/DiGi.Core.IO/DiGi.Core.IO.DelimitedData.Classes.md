@@ -173,7 +173,7 @@ Gets the character used as a separator in the delimited data file\.
 public char Separator { get; }
 ```
 
-Implements [Separator](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.delimiteddata.interfaces.idelimiteddatareader.separator 'DiGi\.Core\.IO\.DelimitedData\.Interfaces\.IDelimitedDataReader\.Separator')
+Implements [Separator](DiGi.Core.IO.DelimitedData.Interfaces.md#DiGi.Core.IO.DelimitedData.Interfaces.IDelimitedDataReader.Separator 'DiGi\.Core\.IO\.DelimitedData\.Interfaces\.IDelimitedDataReader\.Separator')
 
 #### Property Value
 [System\.Char](https://learn.microsoft.com/en-us/dotnet/api/system.char 'System\.Char')
@@ -189,7 +189,7 @@ Reads a row of data from a CSV file
 public DiGi.Core.IO.DelimitedData.Classes.DelimitedDataRow? ReadRow();
 ```
 
-Implements [ReadRow\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.delimiteddata.interfaces.idelimiteddatareader.readrow 'DiGi\.Core\.IO\.DelimitedData\.Interfaces\.IDelimitedDataReader\.ReadRow')
+Implements [ReadRow\(\)](DiGi.Core.IO.DelimitedData.Interfaces.md#DiGi.Core.IO.DelimitedData.Interfaces.IDelimitedDataReader.ReadRow() 'DiGi\.Core\.IO\.DelimitedData\.Interfaces\.IDelimitedDataReader\.ReadRow\(\)')
 
 #### Returns
 [DelimitedDataRow](DiGi.Core.IO.DelimitedData.Classes.md#DiGi.Core.IO.DelimitedData.Classes.DelimitedDataRow 'DiGi\.Core\.IO\.DelimitedData\.Classes\.DelimitedDataRow')  
@@ -205,7 +205,7 @@ Reads a rows of data from a CSV file
 public System.Collections.Generic.List<DiGi.Core.IO.DelimitedData.Classes.DelimitedDataRow> ReadRows();
 ```
 
-Implements [ReadRows\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.delimiteddata.interfaces.idelimiteddatareader.readrows 'DiGi\.Core\.IO\.DelimitedData\.Interfaces\.IDelimitedDataReader\.ReadRows')
+Implements [ReadRows\(\)](DiGi.Core.IO.DelimitedData.Interfaces.md#DiGi.Core.IO.DelimitedData.Interfaces.IDelimitedDataReader.ReadRows() 'DiGi\.Core\.IO\.DelimitedData\.Interfaces\.IDelimitedDataReader\.ReadRows\(\)')
 
 #### Returns
 [System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[DelimitedDataRow](DiGi.Core.IO.DelimitedData.Classes.md#DiGi.Core.IO.DelimitedData.Classes.DelimitedDataRow 'DiGi\.Core\.IO\.DelimitedData\.Classes\.DelimitedDataRow')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
@@ -381,7 +381,7 @@ Gets the character used as a separator in the delimited data file\.
 public char Separator { get; }
 ```
 
-Implements [Separator](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.delimiteddata.interfaces.idelimiteddatawriter.separator 'DiGi\.Core\.IO\.DelimitedData\.Interfaces\.IDelimitedDataWriter\.Separator')
+Implements [Separator](DiGi.Core.IO.DelimitedData.Interfaces.md#DiGi.Core.IO.DelimitedData.Interfaces.IDelimitedDataWriter.Separator 'DiGi\.Core\.IO\.DelimitedData\.Interfaces\.IDelimitedDataWriter\.Separator')
 
 #### Property Value
 [System\.Char](https://learn.microsoft.com/en-us/dotnet/api/system.char 'System\.Char')
@@ -404,7 +404,7 @@ public void WriteRow(DiGi.Core.IO.DelimitedData.Classes.DelimitedDataRow? delimi
 
 The row to be written
 
-Implements [WriteRow\(DelimitedDataRow\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.delimiteddata.interfaces.idelimiteddatawriter.writerow#digi-core-io-delimiteddata-interfaces-idelimiteddatawriter-writerow(digi-core-io-delimiteddata-classes-delimiteddatarow) 'DiGi\.Core\.IO\.DelimitedData\.Interfaces\.IDelimitedDataWriter\.WriteRow\(DiGi\.Core\.IO\.DelimitedData\.Classes\.DelimitedDataRow\)')
+Implements [WriteRow\(DelimitedDataRow\)](DiGi.Core.IO.DelimitedData.Interfaces.md#DiGi.Core.IO.DelimitedData.Interfaces.IDelimitedDataWriter.WriteRow(DiGi.Core.IO.DelimitedData.Classes.DelimitedDataRow) 'DiGi\.Core\.IO\.DelimitedData\.Interfaces\.IDelimitedDataWriter\.WriteRow\(DiGi\.Core\.IO\.DelimitedData\.Classes\.DelimitedDataRow\)')
 
 <a name='DiGi.Core.IO.DelimitedData.Classes.DelimitedDataWriter.WriteRows(System.Collections.Generic.IEnumerable_DiGi.Core.IO.DelimitedData.Classes.DelimitedDataRow_)'></a>
 
@@ -423,4 +423,4 @@ public void WriteRows(System.Collections.Generic.IEnumerable<DiGi.Core.IO.Delimi
 
 The rows to be written
 
-Implements [WriteRows\(IEnumerable&lt;DelimitedDataRow&gt;\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.delimiteddata.interfaces.idelimiteddatawriter.writerows#digi-core-io-delimiteddata-interfaces-idelimiteddatawriter-writerows(system-collections-generic-ienumerable{digi-core-io-delimiteddata-classes-delimiteddatarow}) 'DiGi\.Core\.IO\.DelimitedData\.Interfaces\.IDelimitedDataWriter\.WriteRows\(System\.Collections\.Generic\.IEnumerable\{DiGi\.Core\.IO\.DelimitedData\.Classes\.DelimitedDataRow\}\)')
+Implements [WriteRows\(IEnumerable&lt;DelimitedDataRow&gt;\)](DiGi.Core.IO.DelimitedData.Interfaces.md#DiGi.Core.IO.DelimitedData.Interfaces.IDelimitedDataWriter.WriteRows(System.Collections.Generic.IEnumerable_DiGi.Core.IO.DelimitedData.Classes.DelimitedDataRow_) 'DiGi\.Core\.IO\.DelimitedData\.Interfaces\.IDelimitedDataWriter\.WriteRows\(System\.Collections\.Generic\.IEnumerable\<DiGi\.Core\.IO\.DelimitedData\.Classes\.DelimitedDataRow\>\)')

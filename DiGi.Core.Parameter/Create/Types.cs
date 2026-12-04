@@ -4,7 +4,6 @@ using System.Text.Json.Nodes;
 
 namespace DiGi.Core.Parameter
 {
-    /// <summary>Provides factory methods for creating parameter-related objects.</summary>
     public static partial class Create
     {
         /// <summary>Converts a JsonArray to a list of types.</summary>

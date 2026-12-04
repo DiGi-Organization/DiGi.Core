@@ -46,11 +46,21 @@ namespace DiGi.Core.IO.Wrapper.Classes
             return GetValue<WrapperItem>(uniqueReference.TypeReference, uniqueReference)?.JsonNode as TJsonNode;
         }
 
+        /// <summary>
+        /// Gets the first key of an item: the type reference of its unique reference.
+        /// </summary>
+        /// <param name="value">The item to get the key from.</param>
+        /// <returns>The type reference, or null when the item or its unique reference is null.</returns>
         protected override TypeReference? GetKey_1(WrapperItem? value)
         {
             return value?.UniqueReference?.TypeReference;
         }
 
+        /// <summary>
+        /// Gets the second key of an item: its unique reference.
+        /// </summary>
+        /// <param name="value">The item to get the key from.</param>
+        /// <returns>The unique reference, or null when the item or its unique reference is null.</returns>
         protected override UniqueReference? GetKey_2(WrapperItem? value)
         {
             return value?.UniqueReference;

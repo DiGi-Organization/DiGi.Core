@@ -2,9 +2,6 @@
 
 namespace DiGi.Core
 {
-    /// <summary>
-    /// Provides utility methods for querying and manipulating data within the DiGi.Core library.
-    /// </summary>
     public static partial class Query
     {
         /// <summary>

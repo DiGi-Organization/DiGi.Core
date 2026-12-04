@@ -703,7 +703,10 @@ namespace DiGi.Core.IO.Table.Classes
             // 4. Update all rows: shift values to match new column indices
             foreach (TRow row in rows.Values)
             {
-                if (row == null) continue;
+                if (row == null)
+                {
+                    continue;
+                }
 
                 // Capture current row data in a temporary dictionary to avoid overwrite conflicts during shifting
                 Dictionary<int, object?> tempRowData = [];

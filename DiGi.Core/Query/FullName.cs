@@ -17,7 +17,7 @@ namespace DiGi.Core
                 return null;
             }
 
-            return string.Format(CultureInfo.CurrentCulture, "{0}:{1}", FullTypeName(@enum.GetType()), @enum.ToString());
+            return string.Format(CultureInfo.InvariantCulture, "{0}:{1}", FullTypeName(@enum.GetType()), @enum.ToString());
         }
     }
 }

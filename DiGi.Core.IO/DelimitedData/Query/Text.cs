@@ -37,7 +37,7 @@ namespace DiGi.Core.IO.DelimitedData
                 }
                 else if (value.IndexOfAny(['"', separator, '\n']) != -1)
                 {
-                    stringBuilder.AppendFormat(CultureInfo.CurrentCulture, "\"{0}\"", value.Replace("\"", "\"\""));
+                    stringBuilder.AppendFormat(CultureInfo.InvariantCulture, "\"{0}\"", value.Replace("\"", "\"\""));
                 }
                 else
                 {

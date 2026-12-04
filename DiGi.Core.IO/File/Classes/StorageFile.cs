@@ -161,7 +161,7 @@ namespace DiGi.Core.IO.File.Classes
             {
                 foreach (ZipArchiveEntry zipArchiveEntry in zipArchive.Entries)
                 {
-                    if (zipArchiveEntry == null || !zipArchiveEntry.FullName.StartsWith(IO.Constants.EntryName.Values, StringComparison.CurrentCulture))
+                    if (zipArchiveEntry == null || !zipArchiveEntry.FullName.StartsWith(IO.Constants.EntryName.Values, StringComparison.Ordinal))
                     {
                         continue;
                     }
@@ -203,7 +203,7 @@ namespace DiGi.Core.IO.File.Classes
 
                 foreach (ZipArchiveEntry zipArchiveEntry in zipArchiveEntries)
                 {
-                    if (zipArchiveEntry == null || !zipArchiveEntry.FullName.StartsWith(IO.Constants.EntryName.Values, StringComparison.CurrentCulture))
+                    if (zipArchiveEntry == null || !zipArchiveEntry.FullName.StartsWith(IO.Constants.EntryName.Values, StringComparison.Ordinal))
                     {
                         continue;
                     }
@@ -795,6 +795,10 @@ namespace DiGi.Core.IO.File.Classes
             return false;
         }
 
+        /// <summary>
+        /// Releases the resources used by the storage file: calls the base implementation, then drops the cached values on the first call.
+        /// </summary>
+        /// <param name="disposing">true when called from <see cref="File.Dispose()"/>; false when called from a finalizer.</param>
         protected override void Dispose(bool disposing)
         {
             base.Dispose(disposing);
@@ -902,7 +906,7 @@ namespace DiGi.Core.IO.File.Classes
                         {
                             ZipArchiveEntry ZipArchiveEntry = zipArchiveEntries_Temp[i];
 
-                            if (ZipArchiveEntry == null || !ZipArchiveEntry.FullName.StartsWith(IO.Constants.EntryName.Values, StringComparison.CurrentCulture))
+                            if (ZipArchiveEntry == null || !ZipArchiveEntry.FullName.StartsWith(IO.Constants.EntryName.Values, StringComparison.Ordinal))
                             {
                                 zipArchiveEntries_Temp.RemoveAt(i);
                             }
@@ -1054,7 +1058,7 @@ namespace DiGi.Core.IO.File.Classes
                 {
                     ZipArchiveEntry zipArchiveEntry = zipArchiveEntries[i];
 
-                    if (zipArchiveEntry == null || !zipArchiveEntry.FullName.StartsWith(IO.Constants.EntryName.Values, StringComparison.CurrentCulture))
+                    if (zipArchiveEntry == null || !zipArchiveEntry.FullName.StartsWith(IO.Constants.EntryName.Values, StringComparison.Ordinal))
                     {
                         continue;
                     }

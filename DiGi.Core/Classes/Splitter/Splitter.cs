@@ -61,12 +61,12 @@ namespace DiGi.Core.Classes
 
             List<T> currentValues = [];
             double currentSize = 0;
-            double maxValue_Temp = System.Convert.ToDouble(maxValue, CultureInfo.CurrentCulture);
+            double maxValue_Temp = System.Convert.ToDouble(maxValue, CultureInfo.InvariantCulture);
 
             while (index < items.Count)
             {
                 T item = items[index];
-                double itemSize = System.Convert.ToDouble(GetValue(item), CultureInfo.CurrentCulture);
+                double itemSize = System.Convert.ToDouble(GetValue(item), CultureInfo.InvariantCulture);
 
                 if (currentSize + itemSize > maxValue_Temp && currentValues.Count > 0)
                 {

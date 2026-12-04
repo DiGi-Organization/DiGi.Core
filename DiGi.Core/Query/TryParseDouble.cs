@@ -181,15 +181,24 @@ namespace DiGi.Core
                 {
                     if (decimalSeparator == '.')
                     {
-                        if (c == ',') continue;
+                        if (c == ',')
+                        {
+                            continue;
+                        }
                     }
                     else if (decimalSeparator == ',')
                     {
-                        if (c == '.') continue;
+                        if (c == '.')
+                        {
+                            continue;
+                        }
                     }
                     else
                     {
-                        if (c == '.' || c == ',') continue;
+                        if (c == '.' || c == ',')
+                        {
+                            continue;
+                        }
                     }
                 }
                 else if (i == separatorIndex)
@@ -208,6 +217,7 @@ namespace DiGi.Core
                 {
                     continue;
                 }
+
                 if (!(char.IsDigit(c) || c == '.'))
                 {
                     return false;

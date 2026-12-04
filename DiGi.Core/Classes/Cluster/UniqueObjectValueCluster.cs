@@ -379,6 +379,11 @@ namespace DiGi.Core.Classes
             return values != null && values.Count != 0;
         }
 
+        /// <summary>
+        /// Gets the first key of a value: a type reference to its runtime type.
+        /// </summary>
+        /// <param name="value">The value to get the key from.</param>
+        /// <returns>The type reference, or null when <paramref name="value"/> is null.</returns>
         protected override TypeReference? GetKey_1(TValue? value)
         {
             if (value == null)
@@ -389,6 +394,11 @@ namespace DiGi.Core.Classes
             return new TypeReference(value);
         }
 
+        /// <summary>
+        /// Gets the second key of a value: its unique reference.
+        /// </summary>
+        /// <param name="value">The value to get the key from.</param>
+        /// <returns>The unique reference, or null when <paramref name="value"/> is null.</returns>
         protected override IUniqueReference? GetKey_2(TValue? value)
         {
             if (value == null)

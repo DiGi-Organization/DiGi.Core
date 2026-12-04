@@ -122,11 +122,11 @@ namespace DiGi.Core.IO.Classes
                         continue;
                     }
 
-                    values.Add(string.Format(CultureInfo.CurrentCulture, "*.{0}", extension));
+                    values.Add(string.Format(CultureInfo.InvariantCulture, "*.{0}", extension));
                 }
             }
 
-            return string.Format(CultureInfo.CurrentCulture, "{0} ({1})|{1}", name ?? string.Empty, string.Join(";", values));
+            return string.Format(CultureInfo.InvariantCulture, "{0} ({1})|{1}", name ?? string.Empty, string.Join(";", values));
         }
     }
 }

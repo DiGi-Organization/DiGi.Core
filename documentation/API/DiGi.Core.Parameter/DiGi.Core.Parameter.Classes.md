@@ -5678,3 +5678,147 @@ Implements [Clone\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.in
 #### Returns
 [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')  
 A clone of the current string parameter value\.
+### Structs
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue'></a>
+
+## SerializableValue Struct
+
+Immutable holder of a value that can be serialized; currently created only from a [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')\.
+
+```csharp
+public readonly struct SerializableValue
+```
+### Methods
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue.Equals(object)'></a>
+
+## SerializableValue\.Equals\(object\) Method
+
+Determines whether the specified object is a [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') whose held object has the same hash code\.
+
+```csharp
+public override bool Equals(object? obj);
+```
+#### Parameters
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue.Equals(object).obj'></a>
+
+`obj` [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object')
+
+The object to compare with this value\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+true if [obj](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue.Equals(object).obj 'DiGi\.Core\.Parameter\.Classes\.SerializableValue\.Equals\(object\)\.obj') is a [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') with an equal hash code; otherwise, false\.
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue.GetHashCode()'></a>
+
+## SerializableValue\.GetHashCode\(\) Method
+
+Returns the hash code of the held object\.
+
+```csharp
+public override int GetHashCode();
+```
+
+#### Returns
+[System\.Int32](https://learn.microsoft.com/en-us/dotnet/api/system.int32 'System\.Int32')  
+The hash code of the held object, or \-1 when it is null\.
+### Operators
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue.op_Equality(System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_,System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_)'></a>
+
+## SerializableValue\.operator ==\(Nullable\<SerializableValue\>, Nullable\<SerializableValue\>\) Operator
+
+Determines whether two [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') instances are equal, comparing the held objects by reference\.
+
+```csharp
+public static bool operator ==(System.Nullable<DiGi.Core.Parameter.Classes.SerializableValue> serializableValue_1, System.Nullable<DiGi.Core.Parameter.Classes.SerializableValue> serializableValue_2);
+```
+#### Parameters
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue.op_Equality(System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_,System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_).serializableValue_1'></a>
+
+`serializableValue_1` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The first value to compare\.
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue.op_Equality(System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_,System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_).serializableValue_2'></a>
+
+`serializableValue_2` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The second value to compare\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+true if both are null or the held objects are the same instance \(or both null\); otherwise, false\.
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue.op_Implicitstring(System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_)'></a>
+
+## SerializableValue\.implicit operator string\(Nullable\<SerializableValue\>\) Operator
+
+Converts a [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') to the string it holds\.
+
+```csharp
+public static string? implicit operator string?(System.Nullable<DiGi.Core.Parameter.Classes.SerializableValue> serializableValue);
+```
+#### Parameters
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue.op_Implicitstring(System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_).serializableValue'></a>
+
+`serializableValue` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The value to convert\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The held string, or null when [serializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue.op_Implicitstring(System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_).serializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue\.op\_Implicit string\(System\.Nullable\<DiGi\.Core\.Parameter\.Classes\.SerializableValue\>\)\.serializableValue') is null or does not hold a string\.
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue.op_ImplicitSystem.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_(string)'></a>
+
+## SerializableValue\.implicit operator Nullable\<SerializableValue\>\(string\) Operator
+
+Converts a string to a [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') holding it\.
+
+```csharp
+public static System.Nullable<DiGi.Core.Parameter.Classes.SerializableValue> implicit operator System.Nullable<DiGi.Core.Parameter.Classes.SerializableValue>(string? value);
+```
+#### Parameters
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue.op_ImplicitSystem.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_(string).value'></a>
+
+`value` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The string to hold; a null string still yields a non\-null [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') holding null\.
+
+#### Returns
+[System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')  
+A [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') holding [value](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue.op_ImplicitSystem.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_(string).value 'DiGi\.Core\.Parameter\.Classes\.SerializableValue\.op\_Implicit System\.Nullable\<DiGi\.Core\.Parameter\.Classes\.SerializableValue\>\(string\)\.value')\.
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue.op_Inequality(System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_,System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_)'></a>
+
+## SerializableValue\.operator \!=\(Nullable\<SerializableValue\>, Nullable\<SerializableValue\>\) Operator
+
+Determines whether two [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') instances are not equal, comparing the held objects by reference\.
+
+```csharp
+public static bool operator !=(System.Nullable<DiGi.Core.Parameter.Classes.SerializableValue> serializableValue_1, System.Nullable<DiGi.Core.Parameter.Classes.SerializableValue> serializableValue_2);
+```
+#### Parameters
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue.op_Inequality(System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_,System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_).serializableValue_1'></a>
+
+`serializableValue_1` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The first value to compare\.
+
+<a name='DiGi.Core.Parameter.Classes.SerializableValue.op_Inequality(System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_,System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_).serializableValue_2'></a>
+
+`serializableValue_2` [System\.Nullable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')[SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.nullable-1 'System\.Nullable\`1')
+
+The second value to compare\.
+
+#### Returns
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
+true if exactly one is null or the held objects are different instances; otherwise, false\.

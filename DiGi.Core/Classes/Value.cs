@@ -11,6 +11,9 @@ namespace DiGi.Core.Classes
     /// <typeparam name="TObject">The type of the object being wrapped.</typeparam>
     public class Value<TObject> : SerializableObject, IValue<TObject>
     {
+        /// <summary>
+        /// The wrapped value, serialized under the value property name.
+        /// </summary>
         [JsonInclude, JsonPropertyName(Constants.Serialization.PropertyName.Value)]
         protected TObject? value;
 

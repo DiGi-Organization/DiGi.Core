@@ -2035,8 +2035,6 @@ A function to extract the comparable key from an element\.
 
 ## Query Class
 
-Provides utility methods for querying and determining data types of objects and types\.
-
 ```csharp
 public static class Query
 ```
@@ -7673,8 +7671,6 @@ An array containing all integer values in the range, or null if the range is nul
 <a name='DiGi.Core.Settings'></a>
 
 ## Settings Class
-
-Provides global settings and managers for the DiGi\.Core library\.
 
 ```csharp
 public static class Settings

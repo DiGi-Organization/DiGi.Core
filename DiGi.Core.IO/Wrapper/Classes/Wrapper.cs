@@ -467,27 +467,45 @@ namespace DiGi.Core.IO.Wrapper.Classes
             return result;
         }
 
+        /// <summary>
+        /// Releases the resources used by the wrapper; marks it disposed on the first call. Derived classes override it to release their own resources.
+        /// </summary>
+        /// <param name="disposing">true when called from <see cref="Dispose()"/>; false when called from a finalizer.</param>
         protected virtual void Dispose(bool disposing)
         {
             if (!disposed)
             {
-                if (disposing)
-                {
-                    // TODO: dispose managed state (managed objects)
-                }
-
-                // TODO: free unmanaged resources (unmanaged objects) and override finalizer
-                // TODO: set large fields to null
                 disposed = true;
             }
         }
 
+        /// <summary>
+        /// Loads the stored JSON of the specified items from the backing store, setting <see cref="WrapperItem.JsonNode"/> on each item found.
+        /// </summary>
+        /// <param name="wrapperItems">The items, identified by <see cref="WrapperItem.UniqueReference"/>, to populate.</param>
+        /// <returns>true if the load was executed; false when nothing could be loaded, which makes the calling read return null.</returns>
         protected abstract bool Pull(IEnumerable<WrapperItem>? wrapperItems);
 
+        /// <summary>
+        /// Gets the type references of every object type held in the backing store.
+        /// </summary>
+        /// <param name="typeReferences">When this method returns, contains the stored type references, or null when none are available.</param>
+        /// <returns>true if the type references were retrieved; otherwise, false.</returns>
         protected abstract bool Pull(out IEnumerable<TypeReference>? typeReferences);
 
+        /// <summary>
+        /// Gets the unique references of every object of the specified type held in the backing store.
+        /// </summary>
+        /// <param name="typeReference">The type reference of the objects to list.</param>
+        /// <param name="uniqueReferences">When this method returns, contains the unique references of the stored objects, or null when none are available.</param>
+        /// <returns>true if the unique references were retrieved; otherwise, false.</returns>
         protected abstract bool Pull(TypeReference? typeReference, out IEnumerable<UniqueReference>? uniqueReferences);
 
+        /// <summary>
+        /// Saves the specified items, with their wrapped JSON and checksums, to the backing store.
+        /// </summary>
+        /// <param name="wrapperItems">The items to save.</param>
+        /// <returns>true if the items were saved; false when nothing was saved, which makes the calling write return null.</returns>
         protected abstract bool Push(IEnumerable<WrapperItem>? wrapperItems);
 
         private List<IWrapperUniqueReference>? AddRange(IEnumerable<object>? objects)
@@ -812,12 +830,5 @@ namespace DiGi.Core.IO.Wrapper.Classes
 
             return result;
         }
-
-        // // TODO: override finalizer only if 'Dispose(bool disposing)' has code to free unmanaged resources
-        // ~Wrapper()
-        // {
-        //     // Do not change this code. Put cleanup code in 'Dispose(bool disposing)' method
-        //     Dispose(disposing: false);
-        // }
     }
 }

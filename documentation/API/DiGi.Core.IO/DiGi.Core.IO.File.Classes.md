@@ -20,7 +20,7 @@ Derived
 ↳ [ValueFile&lt;TSerializableObject&gt;](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.ValueFile_TSerializableObject_ 'DiGi\.Core\.IO\.File\.Classes\.ValueFile\<TSerializableObject\>')  
 ↳ [ValuesFile&lt;TSerializableObject&gt;](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.ValuesFile_TSerializableObject_ 'DiGi\.Core\.IO\.File\.Classes\.ValuesFile\<TSerializableObject\>')
 
-Implements [DiGi\.Core\.IO\.File\.Interfaces\.IFile](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile 'DiGi\.Core\.IO\.File\.Interfaces\.IFile'), [System\.IDisposable](https://learn.microsoft.com/en-us/dotnet/api/system.idisposable 'System\.IDisposable')
+Implements [IFile](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile 'DiGi\.Core\.IO\.File\.Interfaces\.IFile'), [System\.IDisposable](https://learn.microsoft.com/en-us/dotnet/api/system.idisposable 'System\.IDisposable')
 ### Constructors
 
 <a name='DiGi.Core.IO.File.Classes.File.File(DiGi.Core.IO.File.Classes.File)'></a>
@@ -86,7 +86,7 @@ internal DiGi.Core.IO.Classes.MetadataStorage MetadataStorage { internal get; }
 ```
 
 #### Property Value
-[DiGi\.Core\.IO\.Classes\.MetadataStorage](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.classes.metadatastorage 'DiGi\.Core\.IO\.Classes\.MetadataStorage')
+[MetadataStorage](DiGi.Core.IO.Classes.md#DiGi.Core.IO.Classes.MetadataStorage 'DiGi\.Core\.IO\.Classes\.MetadataStorage')
 
 <a name='DiGi.Core.IO.File.Classes.File.Path'></a>
 
@@ -113,6 +113,23 @@ public void Dispose();
 ```
 
 Implements [Dispose\(\)](https://learn.microsoft.com/en-us/dotnet/api/system.idisposable.dispose 'System\.IDisposable\.Dispose')
+
+<a name='DiGi.Core.IO.File.Classes.File.Dispose(bool)'></a>
+
+## File\.Dispose\(bool\) Method
+
+Releases the resources used by the file; marks it disposed on the first call\. Derived classes override it to release their own resources\.
+
+```csharp
+protected virtual void Dispose(bool disposing);
+```
+#### Parameters
+
+<a name='DiGi.Core.IO.File.Classes.File.Dispose(bool).disposing'></a>
+
+`disposing` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+true when called from [Dispose\(\)](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.File.Dispose() 'DiGi\.Core\.IO\.File\.Classes\.File\.Dispose\(\)'); false when called from a finalizer\.
 
 <a name='DiGi.Core.IO.File.Classes.File.GetMetadata_TMetadata_()'></a>
 
@@ -146,7 +163,7 @@ Opens the file using its current path\.
 public virtual bool Open();
 ```
 
-Implements [Open\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile.open 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Open')
+Implements [Open\(\)](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile.Open() 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Open\(\)')
 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
@@ -169,7 +186,7 @@ public bool Open(string? path);
 
 The path of the file to open\.
 
-Implements [Open\(string\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile.open#digi-core-io-file-interfaces-ifile-open(system-string) 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Open\(System\.String\)')
+Implements [Open\(string\)](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile.Open(string) 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Open\(string\)')
 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
@@ -185,7 +202,7 @@ Saves the file's metadata and updates its modification date\.
 public virtual bool Save();
 ```
 
-Implements [Save\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile.save 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Save')
+Implements [Save\(\)](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile.Save() 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Save\(\)')
 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
@@ -208,7 +225,7 @@ public bool SaveAs(string? path);
 
 The path where the file should be saved\.
 
-Implements [SaveAs\(string\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile.saveas#digi-core-io-file-interfaces-ifile-saveas(system-string) 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.SaveAs\(System\.String\)')
+Implements [SaveAs\(string\)](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile.SaveAs(string) 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.SaveAs\(string\)')
 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
@@ -227,7 +244,7 @@ public void SetMetadata(DiGi.Core.IO.Interfaces.IMetadata? metadata);
 
 <a name='DiGi.Core.IO.File.Classes.File.SetMetadata(DiGi.Core.IO.Interfaces.IMetadata).metadata'></a>
 
-`metadata` [DiGi\.Core\.IO\.Interfaces\.IMetadata](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.imetadata 'DiGi\.Core\.IO\.Interfaces\.IMetadata')
+`metadata` [IMetadata](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IMetadata 'DiGi\.Core\.IO\.Interfaces\.IMetadata')
 
 The metadata object to set\.
 
@@ -243,7 +260,7 @@ public class FileMetadata : DiGi.Core.Classes.GuidObject, DiGi.Core.IO.Interface
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [DiGi\.Core\.Classes\.Object](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.object 'DiGi\.Core\.Classes\.Object') → [DiGi\.Core\.Classes\.SerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.serializableobject 'DiGi\.Core\.Classes\.SerializableObject') → [DiGi\.Core\.Classes\.UniqueObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.uniqueobject 'DiGi\.Core\.Classes\.UniqueObject') → [DiGi\.Core\.Classes\.GuidObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.classes.guidobject 'DiGi\.Core\.Classes\.GuidObject') → FileMetadata
 
-Implements [DiGi\.Core\.IO\.Interfaces\.IMetadata](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.imetadata 'DiGi\.Core\.IO\.Interfaces\.IMetadata'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [DiGi\.Core\.IO\.Wrapper\.Interfaces\.IWrapperObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.wrapper.interfaces.iwrapperobject 'DiGi\.Core\.IO\.Wrapper\.Interfaces\.IWrapperObject'), [DiGi\.Core\.IO\.Interfaces\.IIOObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.iioobject 'DiGi\.Core\.IO\.Interfaces\.IIOObject')
+Implements [IMetadata](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IMetadata 'DiGi\.Core\.IO\.Interfaces\.IMetadata'), [DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1')[DiGi\.Core\.Interfaces\.ISerializableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iserializableobject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject-1 'DiGi\.Core\.Interfaces\.ICloneableObject\`1'), [DiGi\.Core\.Interfaces\.ICloneableObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.icloneableobject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [DiGi\.Core\.Interfaces\.IObject](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iobject 'DiGi\.Core\.Interfaces\.IObject'), [IWrapperObject](DiGi.Core.IO.Wrapper.Interfaces.md#DiGi.Core.IO.Wrapper.Interfaces.IWrapperObject 'DiGi\.Core\.IO\.Wrapper\.Interfaces\.IWrapperObject'), [IIOObject](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IIOObject 'DiGi\.Core\.IO\.Interfaces\.IIOObject')
 ### Constructors
 
 <a name='DiGi.Core.IO.File.Classes.FileMetadata.FileMetadata(DiGi.Core.IO.File.Classes.FileMetadata)'></a>
@@ -460,7 +477,7 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Derived  
 ↳ [StorageFile](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.StorageFile 'DiGi\.Core\.IO\.File\.Classes\.StorageFile')
 
-Implements [DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ivaluesfile-1 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile\`1')[TSerializableObject](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.StorageFile_TSerializableObject_.TSerializableObject 'DiGi\.Core\.IO\.File\.Classes\.StorageFile\<TSerializableObject\>\.TSerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ivaluesfile-1 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile\`1'), [DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ivaluesfile 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile'), [DiGi\.Core\.IO\.File\.Interfaces\.IFile](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile 'DiGi\.Core\.IO\.File\.Interfaces\.IFile'), [System\.IDisposable](https://learn.microsoft.com/en-us/dotnet/api/system.idisposable 'System\.IDisposable')
+Implements [DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile&lt;](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IValuesFile_T_ 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile\<T\>')[TSerializableObject](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.StorageFile_TSerializableObject_.TSerializableObject 'DiGi\.Core\.IO\.File\.Classes\.StorageFile\<TSerializableObject\>\.TSerializableObject')[&gt;](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IValuesFile_T_ 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile\<T\>'), [IValuesFile](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IValuesFile 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile'), [IFile](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile 'DiGi\.Core\.IO\.File\.Interfaces\.IFile'), [System\.IDisposable](https://learn.microsoft.com/en-us/dotnet/api/system.idisposable 'System\.IDisposable')
 ### Constructors
 
 <a name='DiGi.Core.IO.File.Classes.StorageFile_TSerializableObject_.StorageFile(DiGi.Core.IO.File.Classes.StorageFile_TSerializableObject_)'></a>
@@ -538,7 +555,7 @@ Gets all stored values as a collection of serializable objects\.
 public System.Collections.Generic.IEnumerable<TSerializableObject?>? Values { get; set; }
 ```
 
-Implements [Values](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ivaluesfile-1.values 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile\`1\.Values')
+Implements [Values](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IValuesFile_T_.Values 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile\<T\>\.Values')
 
 #### Property Value
 [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[TSerializableObject](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.StorageFile_TSerializableObject_.TSerializableObject 'DiGi\.Core\.IO\.File\.Classes\.StorageFile\<TSerializableObject\>\.TSerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
@@ -585,6 +602,23 @@ The unique reference to check for\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True if the storage contains an object associated with the specified unique reference; otherwise, false\.
+
+<a name='DiGi.Core.IO.File.Classes.StorageFile_TSerializableObject_.Dispose(bool)'></a>
+
+## StorageFile\<TSerializableObject\>\.Dispose\(bool\) Method
+
+Releases the resources used by the storage file: calls the base implementation, then drops the cached values on the first call\.
+
+```csharp
+protected override void Dispose(bool disposing);
+```
+#### Parameters
+
+<a name='DiGi.Core.IO.File.Classes.StorageFile_TSerializableObject_.Dispose(bool).disposing'></a>
+
+`disposing` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+true when called from [Dispose\(\)](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.File.Dispose() 'DiGi\.Core\.IO\.File\.Classes\.File\.Dispose\(\)'); false when called from a finalizer\.
 
 <a name='DiGi.Core.IO.File.Classes.StorageFile_TSerializableObject_.GetUndecodableEntryNames()'></a>
 
@@ -869,7 +903,7 @@ Opens the storage file for reading and writing\.
 public override bool Open();
 ```
 
-Implements [Open\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile.open 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Open')
+Implements [Open\(\)](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile.Open() 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Open\(\)')
 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
@@ -987,7 +1021,7 @@ Refuses - writes nothing and returns false - when the file holds a value entry w
 public override bool Save();
 ```
 
-Implements [Save\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile.save 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Save')
+Implements [Save\(\)](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile.Save() 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Save\(\)')
 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
@@ -1204,7 +1238,7 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Derived  
 ↳ [ValueFile](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.ValueFile 'DiGi\.Core\.IO\.File\.Classes\.ValueFile')
 
-Implements [DiGi\.Core\.IO\.File\.Interfaces\.IValueFile&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ivaluefile-1 'DiGi\.Core\.IO\.File\.Interfaces\.IValueFile\`1')[TSerializableObject](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.ValueFile_TSerializableObject_.TSerializableObject 'DiGi\.Core\.IO\.File\.Classes\.ValueFile\<TSerializableObject\>\.TSerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ivaluefile-1 'DiGi\.Core\.IO\.File\.Interfaces\.IValueFile\`1'), [DiGi\.Core\.IO\.File\.Interfaces\.IValueFile](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ivaluefile 'DiGi\.Core\.IO\.File\.Interfaces\.IValueFile'), [DiGi\.Core\.IO\.File\.Interfaces\.IFile](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile 'DiGi\.Core\.IO\.File\.Interfaces\.IFile'), [System\.IDisposable](https://learn.microsoft.com/en-us/dotnet/api/system.idisposable 'System\.IDisposable')
+Implements [DiGi\.Core\.IO\.File\.Interfaces\.IValueFile&lt;](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IValueFile_T_ 'DiGi\.Core\.IO\.File\.Interfaces\.IValueFile\<T\>')[TSerializableObject](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.ValueFile_TSerializableObject_.TSerializableObject 'DiGi\.Core\.IO\.File\.Classes\.ValueFile\<TSerializableObject\>\.TSerializableObject')[&gt;](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IValueFile_T_ 'DiGi\.Core\.IO\.File\.Interfaces\.IValueFile\<T\>'), [IValueFile](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IValueFile 'DiGi\.Core\.IO\.File\.Interfaces\.IValueFile'), [IFile](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile 'DiGi\.Core\.IO\.File\.Interfaces\.IFile'), [System\.IDisposable](https://learn.microsoft.com/en-us/dotnet/api/system.idisposable 'System\.IDisposable')
 ### Constructors
 
 <a name='DiGi.Core.IO.File.Classes.ValueFile_TSerializableObject_.ValueFile(DiGi.Core.IO.File.Classes.ValueFile_TSerializableObject_)'></a>
@@ -1269,11 +1303,28 @@ Gets or sets the value stored within the file\.
 public TSerializableObject? Value { get; set; }
 ```
 
-Implements [Value](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ivaluefile-1.value 'DiGi\.Core\.IO\.File\.Interfaces\.IValueFile\`1\.Value')
+Implements [Value](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IValueFile_T_.Value 'DiGi\.Core\.IO\.File\.Interfaces\.IValueFile\<T\>\.Value')
 
 #### Property Value
 [TSerializableObject](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.ValueFile_TSerializableObject_.TSerializableObject 'DiGi\.Core\.IO\.File\.Classes\.ValueFile\<TSerializableObject\>\.TSerializableObject')
 ### Methods
+
+<a name='DiGi.Core.IO.File.Classes.ValueFile_TSerializableObject_.Dispose(bool)'></a>
+
+## ValueFile\<TSerializableObject\>\.Dispose\(bool\) Method
+
+Releases the resources used by the value file by calling the base implementation; the held value is kept\.
+
+```csharp
+protected override void Dispose(bool disposing);
+```
+#### Parameters
+
+<a name='DiGi.Core.IO.File.Classes.ValueFile_TSerializableObject_.Dispose(bool).disposing'></a>
+
+`disposing` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+true when called from [Dispose\(\)](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.File.Dispose() 'DiGi\.Core\.IO\.File\.Classes\.File\.Dispose\(\)'); false when called from a finalizer\.
 
 <a name='DiGi.Core.IO.File.Classes.ValueFile_TSerializableObject_.Open()'></a>
 
@@ -1285,7 +1336,7 @@ Opens the file and loads its content into memory\.
 public override bool Open();
 ```
 
-Implements [Open\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile.open 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Open')
+Implements [Open\(\)](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile.Open() 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Open\(\)')
 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
@@ -1301,7 +1352,7 @@ Saves the current state of the object to the file\.
 public override bool Save();
 ```
 
-Implements [Save\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile.save 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Save')
+Implements [Save\(\)](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile.Save() 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Save\(\)')
 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
@@ -1416,7 +1467,7 @@ Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system
 Derived  
 ↳ [ValuesFile](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.ValuesFile 'DiGi\.Core\.IO\.File\.Classes\.ValuesFile')
 
-Implements [DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile&lt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ivaluesfile-1 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile\`1')[TSerializableObject](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.ValuesFile_TSerializableObject_.TSerializableObject 'DiGi\.Core\.IO\.File\.Classes\.ValuesFile\<TSerializableObject\>\.TSerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ivaluesfile-1 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile\`1'), [DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ivaluesfile 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile'), [DiGi\.Core\.IO\.File\.Interfaces\.IFile](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile 'DiGi\.Core\.IO\.File\.Interfaces\.IFile'), [System\.IDisposable](https://learn.microsoft.com/en-us/dotnet/api/system.idisposable 'System\.IDisposable')
+Implements [DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile&lt;](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IValuesFile_T_ 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile\<T\>')[TSerializableObject](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.ValuesFile_TSerializableObject_.TSerializableObject 'DiGi\.Core\.IO\.File\.Classes\.ValuesFile\<TSerializableObject\>\.TSerializableObject')[&gt;](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IValuesFile_T_ 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile\<T\>'), [IValuesFile](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IValuesFile 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile'), [IFile](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile 'DiGi\.Core\.IO\.File\.Interfaces\.IFile'), [System\.IDisposable](https://learn.microsoft.com/en-us/dotnet/api/system.idisposable 'System\.IDisposable')
 ### Constructors
 
 <a name='DiGi.Core.IO.File.Classes.ValuesFile_TSerializableObject_.ValuesFile(DiGi.Core.IO.File.Classes.ValuesFile_TSerializableObject_)'></a>
@@ -1481,11 +1532,28 @@ Gets or sets the collection of values stored within the file\.
 public System.Collections.Generic.IEnumerable<TSerializableObject?>? Values { get; set; }
 ```
 
-Implements [Values](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ivaluesfile-1.values 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile\`1\.Values')
+Implements [Values](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IValuesFile_T_.Values 'DiGi\.Core\.IO\.File\.Interfaces\.IValuesFile\<T\>\.Values')
 
 #### Property Value
 [System\.Collections\.Generic\.IEnumerable&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')[TSerializableObject](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.ValuesFile_TSerializableObject_.TSerializableObject 'DiGi\.Core\.IO\.File\.Classes\.ValuesFile\<TSerializableObject\>\.TSerializableObject')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.ienumerable-1 'System\.Collections\.Generic\.IEnumerable\`1')
 ### Methods
+
+<a name='DiGi.Core.IO.File.Classes.ValuesFile_TSerializableObject_.Dispose(bool)'></a>
+
+## ValuesFile\<TSerializableObject\>\.Dispose\(bool\) Method
+
+Releases the resources used by the values file by calling the base implementation; the held values are kept\.
+
+```csharp
+protected override void Dispose(bool disposing);
+```
+#### Parameters
+
+<a name='DiGi.Core.IO.File.Classes.ValuesFile_TSerializableObject_.Dispose(bool).disposing'></a>
+
+`disposing` [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+true when called from [Dispose\(\)](DiGi.Core.IO.File.Classes.md#DiGi.Core.IO.File.Classes.File.Dispose() 'DiGi\.Core\.IO\.File\.Classes\.File\.Dispose\(\)'); false when called from a finalizer\.
 
 <a name='DiGi.Core.IO.File.Classes.ValuesFile_TSerializableObject_.Open()'></a>
 
@@ -1497,7 +1565,7 @@ Opens the file and loads its content into memory\.
 public override bool Open();
 ```
 
-Implements [Open\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile.open 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Open')
+Implements [Open\(\)](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile.Open() 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Open\(\)')
 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
@@ -1513,7 +1581,7 @@ Saves the current state of the object to the file\.
 public override bool Save();
 ```
 
-Implements [Save\(\)](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.file.interfaces.ifile.save 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Save')
+Implements [Save\(\)](DiGi.Core.IO.File.Interfaces.md#DiGi.Core.IO.File.Interfaces.IFile.Save() 'DiGi\.Core\.IO\.File\.Interfaces\.IFile\.Save\(\)')
 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  

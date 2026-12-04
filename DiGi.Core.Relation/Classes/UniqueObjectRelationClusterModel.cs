@@ -14,6 +14,9 @@ namespace DiGi.Core.Relation.Classes
     /// <typeparam name="XRelation">The type of the relation.</typeparam>
     public abstract class UniqueObjectRelationClusterModel<TUniqueObject, XRelation> : GuidModel where TUniqueObject : IUniqueObject where XRelation : IRelation
     {
+        /// <summary>
+        /// The serialized cluster holding the model's unique objects and the relations between them.
+        /// </summary>
         [JsonInclude, JsonPropertyName("UniqueObjectRelationCluster")]
         protected UniqueObjectRelationCluster<TUniqueObject, XRelation> uniqueObjectRelationCluster = [];
 

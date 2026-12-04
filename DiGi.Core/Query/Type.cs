@@ -54,7 +54,7 @@ namespace DiGi.Core
                     List<string> values_Temp = [.. names];
                     values_Temp.RemoveAt(values_Temp.Count - 1);
 
-                    string typeName_Temp = string.Format(CultureInfo.CurrentCulture, "{0},{1}", typeName, string.Join(".", values_Temp));
+                    string typeName_Temp = string.Format(CultureInfo.InvariantCulture, "{0},{1}", typeName, string.Join(".", values_Temp));
                     result = System.Type.GetType(typeName_Temp, false, ignoreCase);
                 }
 
@@ -70,8 +70,8 @@ namespace DiGi.Core
                 {
                     if (ignoreCase)
                     {
-                        typeName_Temp = typeName_Temp!.ToUpper(CultureInfo.CurrentCulture);
-                        assemblyName = assemblyName!.ToUpper(CultureInfo.CurrentCulture);
+                        typeName_Temp = typeName_Temp!.ToUpperInvariant();
+                        assemblyName = assemblyName!.ToUpperInvariant();
                     }
 
                     Assembly[] assemblies = AppDomain.CurrentDomain.GetAssemblies();
@@ -87,7 +87,7 @@ namespace DiGi.Core
 
                             if (ignoreCase)
                             {
-                                assemblyName_Temp = assemblyName_Temp.ToUpper(CultureInfo.CurrentCulture);
+                                assemblyName_Temp = assemblyName_Temp.ToUpperInvariant();
                             }
 
                             if (!assemblyName!.Equals(assemblyName_Temp, StringComparison.Ordinal))
@@ -108,7 +108,7 @@ namespace DiGi.Core
 
                                     if (ignoreCase)
                                     {
-                                        typeName_Temp_Temp = typeName_Temp_Temp!.ToUpper(CultureInfo.CurrentCulture);
+                                        typeName_Temp_Temp = typeName_Temp_Temp!.ToUpperInvariant();
                                     }
 
                                     if (typeName_Temp!.Equals(typeName_Temp_Temp, StringComparison.Ordinal))
@@ -117,7 +117,7 @@ namespace DiGi.Core
                                         break;
                                     }
 
-                                    if (typeName_Temp.Equals(string.Format(CultureInfo.CurrentCulture, "{0}.{1}", assemblyName, typeName_Temp_Temp), StringComparison.Ordinal))
+                                    if (typeName_Temp.Equals(string.Format(CultureInfo.InvariantCulture, "{0}.{1}", assemblyName, typeName_Temp_Temp), StringComparison.Ordinal))
                                     {
                                         result = type;
                                         break;
@@ -155,7 +155,7 @@ namespace DiGi.Core
                 return null;
             }
 
-            string typeName_Temp = ignoreCase ? typeName!.ToLower(CultureInfo.CurrentCulture) : typeName!;
+            string typeName_Temp = ignoreCase ? typeName!.ToUpperInvariant() : typeName!;
 
             foreach (Assembly assembly in assemblies)
             {
@@ -183,13 +183,13 @@ namespace DiGi.Core
                 {
                     string name;
 
-                    name = ignoreCase ? type.FullName.ToLower(CultureInfo.CurrentCulture) : type.FullName;
+                    name = ignoreCase ? type.FullName.ToUpperInvariant() : type.FullName;
                     if (Compare(name, typeName_Temp, textComparisonType))
                     {
                         return type;
                     }
 
-                    name = ignoreCase ? type.Name.ToLower(CultureInfo.CurrentCulture) : type.Name;
+                    name = ignoreCase ? type.Name.ToUpperInvariant() : type.Name;
                     if (Compare(name, typeName_Temp, textComparisonType))
                     {
                         return type;

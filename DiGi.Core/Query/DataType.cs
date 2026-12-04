@@ -5,9 +5,6 @@ using System.Text.Json.Nodes;
 
 namespace DiGi.Core
 {
-    /// <summary>
-    /// Provides utility methods for querying and determining data types of objects and types.
-    /// </summary>
     public static partial class Query
     {
         /// <summary>Gets the DiGi.Core.Enums.DataType of the specified object.</summary>

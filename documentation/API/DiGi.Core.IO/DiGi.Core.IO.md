@@ -75,8 +75,8 @@ The byte array to create the archive from\.
 When this method returns, contains the extracted serializable object, or null if extraction failed\.
 
 #### Returns
-[DiGi\.Core\.IO\.Interfaces\.IArchive](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.iarchive 'DiGi\.Core\.IO\.Interfaces\.IArchive')  
-An [DiGi\.Core\.IO\.Interfaces\.IArchive](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.iarchive 'DiGi\.Core\.IO\.Interfaces\.IArchive') instance if successful; otherwise, `null`\.
+[IArchive](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IArchive 'DiGi\.Core\.IO\.Interfaces\.IArchive')  
+An [IArchive](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IArchive 'DiGi\.Core\.IO\.Interfaces\.IArchive') instance if successful; otherwise, `null`\.
 
 <a name='DiGi.Core.IO.Create.FileFilter(string,string[])'></a>
 
@@ -249,7 +249,7 @@ The type of object to deserialize\.
 
 <a name='DiGi.Core.IO.Query.Deserialize_USerializableObject_(thisDiGi.Core.IO.Interfaces.IArchive).archive'></a>
 
-`archive` [DiGi\.Core\.IO\.Interfaces\.IArchive](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.iarchive 'DiGi\.Core\.IO\.Interfaces\.IArchive')
+`archive` [IArchive](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IArchive 'DiGi\.Core\.IO\.Interfaces\.IArchive')
 
 The archive to deserialize from\.
 
@@ -392,8 +392,8 @@ public static DiGi.Core.IO.Interfaces.IArchive? Serialize(this DiGi.Core.Interfa
 The object to be serialized\.
 
 #### Returns
-[DiGi\.Core\.IO\.Interfaces\.IArchive](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.iarchive 'DiGi\.Core\.IO\.Interfaces\.IArchive')  
-An [DiGi\.Core\.IO\.Interfaces\.IArchive](https://learn.microsoft.com/en-us/dotnet/api/digi.core.io.interfaces.iarchive 'DiGi\.Core\.IO\.Interfaces\.IArchive') containing the serialized data, or `null` if serialization fails\.
+[IArchive](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IArchive 'DiGi\.Core\.IO\.Interfaces\.IArchive')  
+An [IArchive](DiGi.Core.IO.Interfaces.md#DiGi.Core.IO.Interfaces.IArchive 'DiGi\.Core\.IO\.Interfaces\.IArchive') containing the serialized data, or `null` if serialization fails\.
 
 <a name='DiGi.Core.IO.Query.UniqueId(thisDiGi.Core.IO.Table.Interfaces.IColumn)'></a>
 

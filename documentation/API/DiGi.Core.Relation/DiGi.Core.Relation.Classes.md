@@ -4543,6 +4543,20 @@ public UniqueObjectRelationClusterModel(System.Text.Json.Nodes.JsonObject? jsonO
 `jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
 
 The JSON object to initialize the model from\.
+### Fields
+
+<a name='DiGi.Core.Relation.Classes.UniqueObjectRelationClusterModel_TUniqueObject,XRelation_.uniqueObjectRelationCluster'></a>
+
+## UniqueObjectRelationClusterModel\<TUniqueObject,XRelation\>\.uniqueObjectRelationCluster Field
+
+The serialized cluster holding the model's unique objects and the relations between them\.
+
+```csharp
+protected UniqueObjectRelationCluster<TUniqueObject,XRelation> uniqueObjectRelationCluster;
+```
+
+#### Field Value
+[DiGi\.Core\.Relation\.Classes\.UniqueObjectRelationCluster&lt;](DiGi.Core.Relation.Classes.md#DiGi.Core.Relation.Classes.UniqueObjectRelationCluster_TUniqueObject,XRelation_ 'DiGi\.Core\.Relation\.Classes\.UniqueObjectRelationCluster\<TUniqueObject,XRelation\>')[TUniqueObject](DiGi.Core.Relation.Classes.md#DiGi.Core.Relation.Classes.UniqueObjectRelationClusterModel_TUniqueObject,XRelation_.TUniqueObject 'DiGi\.Core\.Relation\.Classes\.UniqueObjectRelationClusterModel\<TUniqueObject,XRelation\>\.TUniqueObject')[,](DiGi.Core.Relation.Classes.md#DiGi.Core.Relation.Classes.UniqueObjectRelationCluster_TUniqueObject,XRelation_ 'DiGi\.Core\.Relation\.Classes\.UniqueObjectRelationCluster\<TUniqueObject,XRelation\>')[XRelation](DiGi.Core.Relation.Classes.md#DiGi.Core.Relation.Classes.UniqueObjectRelationClusterModel_TUniqueObject,XRelation_.XRelation 'DiGi\.Core\.Relation\.Classes\.UniqueObjectRelationClusterModel\<TUniqueObject,XRelation\>\.XRelation')[&gt;](DiGi.Core.Relation.Classes.md#DiGi.Core.Relation.Classes.UniqueObjectRelationCluster_TUniqueObject,XRelation_ 'DiGi\.Core\.Relation\.Classes\.UniqueObjectRelationCluster\<TUniqueObject,XRelation\>')
 ### Methods
 
 <a name='DiGi.Core.Relation.Classes.UniqueObjectRelationClusterModel_TUniqueObject,XRelation_.GetNewGuid(System.Type)'></a>

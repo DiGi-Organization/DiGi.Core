@@ -1,5 +1,4 @@
 using DiGi.Core.Enums;
-using System.Globalization;
 
 namespace DiGi.Core
 {
@@ -45,7 +44,7 @@ namespace DiGi.Core
                 return Enums.UTC.Undefined;
             }
 
-            if (Enums.UTC.Undefined.ToString().ToUpper(CultureInfo.CurrentCulture).Equals(value.ToUpper(CultureInfo.CurrentCulture).Trim(), StringComparison.Ordinal))
+            if (Enums.UTC.Undefined.ToString().Equals(value.Trim(), StringComparison.OrdinalIgnoreCase))
             {
                 return Enums.UTC.Undefined;
             }

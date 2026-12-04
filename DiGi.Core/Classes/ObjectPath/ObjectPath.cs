@@ -233,7 +233,7 @@ namespace DiGi.Core.Classes
         public override string ToString()
         {
             string result = Name ?? string.Empty;
-            result = string.Format(CultureInfo.CurrentCulture, "\"{0}\"", result.Replace("\"", "\"\""));
+            result = string.Format(CultureInfo.InvariantCulture, "\"{0}\"", result.Replace("\"", "\"\""));
             if (path != null)
             {
                 result += Separator + path.ToString();
@@ -242,6 +242,11 @@ namespace DiGi.Core.Classes
             return result;
         }
 
+        /// <summary>
+        /// Creates a single-segment path of the derived type; used to build the segments when a path is constructed from a collection of names.
+        /// </summary>
+        /// <param name="name">The name of the segment.</param>
+        /// <returns>The new single-segment path; a null result is skipped.</returns>
         protected abstract TObjectPath? Create(string name);
     }
 
@@ -287,6 +292,11 @@ namespace DiGi.Core.Classes
         {
         }
 
+        /// <summary>
+        /// Creates a single-segment <see cref="ObjectPath"/>.
+        /// </summary>
+        /// <param name="name">The name of the segment.</param>
+        /// <returns>A new <see cref="ObjectPath"/> with the single segment <paramref name="name"/>.</returns>
         protected override ObjectPath Create(string name)
         {
             return new ObjectPath(name);

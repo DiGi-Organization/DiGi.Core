@@ -15,7 +15,7 @@ public class Address : DiGi.Core.Classes.SerializableObject, DiGi.Core.Interface
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Object](DiGi.Core.Classes.md#DiGi.Core.Classes.Object 'DiGi\.Core\.Classes\.Object') → [SerializableObject](DiGi.Core.Classes.md#DiGi.Core.Classes.SerializableObject 'DiGi\.Core\.Classes\.SerializableObject') → Address
 
-Implements [DiGi\.Core\.Interfaces\.IAddress](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iaddress 'DiGi\.Core\.Interfaces\.IAddress'), [ILocation](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ILocation 'DiGi\.Core\.Interfaces\.ILocation'), [ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>')[ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>'), [ICloneableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [IObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IObject 'DiGi\.Core\.Interfaces\.IObject')
+Implements [IAddress](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IAddress 'DiGi\.Core\.Interfaces\.IAddress'), [ILocation](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ILocation 'DiGi\.Core\.Interfaces\.ILocation'), [ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject'), [DiGi\.Core\.Interfaces\.ICloneableObject&lt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>')[ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject')[&gt;](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject_TCloneableObject_ 'DiGi\.Core\.Interfaces\.ICloneableObject\<TCloneableObject\>'), [ICloneableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICloneableObject 'DiGi\.Core\.Interfaces\.ICloneableObject'), [IObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IObject 'DiGi\.Core\.Interfaces\.IObject')
 ### Constructors
 
 <a name='DiGi.Core.Classes.Address.Address(DiGi.Core.Classes.Address)'></a>
@@ -98,7 +98,7 @@ Gets the city name of the address\.
 public string? City { get; }
 ```
 
-Implements [City](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iaddress.city 'DiGi\.Core\.Interfaces\.IAddress\.City')
+Implements [City](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IAddress.City 'DiGi\.Core\.Interfaces\.IAddress\.City')
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
@@ -113,7 +113,7 @@ Gets the ISO country code of the address\.
 public DiGi.Core.Enums.CountryCode CountryCode { get; }
 ```
 
-Implements [CountryCode](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iaddress.countrycode 'DiGi\.Core\.Interfaces\.IAddress\.CountryCode')
+Implements [CountryCode](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IAddress.CountryCode 'DiGi\.Core\.Interfaces\.IAddress\.CountryCode')
 
 #### Property Value
 [CountryCode](DiGi.Core.Enums.md#DiGi.Core.Enums.CountryCode 'DiGi\.Core\.Enums\.CountryCode')
@@ -128,7 +128,7 @@ Gets the postal or zip code of the address\.
 public string? PostalCode { get; }
 ```
 
-Implements [PostalCode](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iaddress.postalcode 'DiGi\.Core\.Interfaces\.IAddress\.PostalCode')
+Implements [PostalCode](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IAddress.PostalCode 'DiGi\.Core\.Interfaces\.IAddress\.PostalCode')
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
@@ -143,7 +143,7 @@ Gets the street name and number of the address\.
 public string? Street { get; }
 ```
 
-Implements [Street](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iaddress.street 'DiGi\.Core\.Interfaces\.IAddress\.Street')
+Implements [Street](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IAddress.Street 'DiGi\.Core\.Interfaces\.IAddress\.Street')
 
 #### Property Value
 [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
@@ -1869,6 +1869,28 @@ public CategoryPath(System.Text.Json.Nodes.JsonObject jsonObject);
 `jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
 
 The JSON object used to initialize the category path\.
+### Methods
+
+<a name='DiGi.Core.Classes.CategoryPath.Create(string)'></a>
+
+## CategoryPath\.Create\(string\) Method
+
+Creates a single\-segment [CategoryPath](DiGi.Core.Classes.md#DiGi.Core.Classes.CategoryPath 'DiGi\.Core\.Classes\.CategoryPath')\.
+
+```csharp
+protected override DiGi.Core.Classes.CategoryPath Create(string name);
+```
+#### Parameters
+
+<a name='DiGi.Core.Classes.CategoryPath.Create(string).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the segment\.
+
+#### Returns
+[CategoryPath](DiGi.Core.Classes.md#DiGi.Core.Classes.CategoryPath 'DiGi\.Core\.Classes\.CategoryPath')  
+A new [CategoryPath](DiGi.Core.Classes.md#DiGi.Core.Classes.CategoryPath 'DiGi\.Core\.Classes\.CategoryPath') with the single segment [name](DiGi.Core.Classes.md#DiGi.Core.Classes.CategoryPath.Create(string).name 'DiGi\.Core\.Classes\.CategoryPath\.Create\(string\)\.name')\.
 
 <a name='DiGi.Core.Classes.Cluster_TKey_1,TKey_2,TValue_'></a>
 
@@ -3668,7 +3690,7 @@ public abstract class ConvertOptions : DiGi.Core.Classes.SerializableOptions, Di
 
 Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → [Object](DiGi.Core.Classes.md#DiGi.Core.Classes.Object 'DiGi\.Core\.Classes\.Object') → [SerializableObject](DiGi.Core.Classes.md#DiGi.Core.Classes.SerializableObject 'DiGi\.Core\.Classes\.SerializableObject') → [SerializableOptions](DiGi.Core.Classes.md#DiGi.Core.Classes.SerializableOptions 'DiGi\.Core\.Classes\.SerializableOptions') → ConvertOptions
 
-Implements [DiGi\.Core\.Interfaces\.IConvertOptions](https://learn.microsoft.com/en-us/dotnet/api/digi.core.interfaces.iconvertoptions 'DiGi\.Core\.Interfaces\.IConvertOptions'), [IOptions](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IOptions 'DiGi\.Core\.Interfaces\.IOptions'), [IObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IObject 'DiGi\.Core\.Interfaces\.IObject')
+Implements [IConvertOptions](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IConvertOptions 'DiGi\.Core\.Interfaces\.IConvertOptions'), [IOptions](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IOptions 'DiGi\.Core\.Interfaces\.IOptions'), [IObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IObject 'DiGi\.Core\.Interfaces\.IObject')
 ### Constructors
 
 <a name='DiGi.Core.Classes.ConvertOptions.ConvertOptions()'></a>
@@ -7820,6 +7842,28 @@ public ObjectPath(System.Text.Json.Nodes.JsonObject jsonObject);
 `jsonObject` [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')
 
 The JSON object used to initialize the path\.
+### Methods
+
+<a name='DiGi.Core.Classes.ObjectPath.Create(string)'></a>
+
+## ObjectPath\.Create\(string\) Method
+
+Creates a single\-segment [ObjectPath](DiGi.Core.Classes.md#DiGi.Core.Classes.ObjectPath 'DiGi\.Core\.Classes\.ObjectPath')\.
+
+```csharp
+protected override DiGi.Core.Classes.ObjectPath Create(string name);
+```
+#### Parameters
+
+<a name='DiGi.Core.Classes.ObjectPath.Create(string).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the segment\.
+
+#### Returns
+[ObjectPath](DiGi.Core.Classes.md#DiGi.Core.Classes.ObjectPath 'DiGi\.Core\.Classes\.ObjectPath')  
+A new [ObjectPath](DiGi.Core.Classes.md#DiGi.Core.Classes.ObjectPath 'DiGi\.Core\.Classes\.ObjectPath') with the single segment [name](DiGi.Core.Classes.md#DiGi.Core.Classes.ObjectPath.Create(string).name 'DiGi\.Core\.Classes\.ObjectPath\.Create\(string\)\.name')\.
 
 <a name='DiGi.Core.Classes.ObjectPath_TObjectPath_'></a>
 
@@ -8021,6 +8065,27 @@ The collection of segment names to append\.
 #### Returns
 [TObjectPath](DiGi.Core.Classes.md#DiGi.Core.Classes.ObjectPath_TObjectPath_.TObjectPath 'DiGi\.Core\.Classes\.ObjectPath\<TObjectPath\>\.TObjectPath')  
 The resulting path after appending the segments\.
+
+<a name='DiGi.Core.Classes.ObjectPath_TObjectPath_.Create(string)'></a>
+
+## ObjectPath\<TObjectPath\>\.Create\(string\) Method
+
+Creates a single\-segment path of the derived type; used to build the segments when a path is constructed from a collection of names\.
+
+```csharp
+protected abstract TObjectPath? Create(string name);
+```
+#### Parameters
+
+<a name='DiGi.Core.Classes.ObjectPath_TObjectPath_.Create(string).name'></a>
+
+`name` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The name of the segment\.
+
+#### Returns
+[TObjectPath](DiGi.Core.Classes.md#DiGi.Core.Classes.ObjectPath_TObjectPath_.TObjectPath 'DiGi\.Core\.Classes\.ObjectPath\<TObjectPath\>\.TObjectPath')  
+The new single\-segment path; a null result is skipped\.
 
 <a name='DiGi.Core.Classes.ObjectPath_TObjectPath_.Equals(object)'></a>
 
@@ -15325,6 +15390,48 @@ The unique reference to locate in the cluster\.
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 True if the cluster contains an element with the specified unique reference; otherwise, false\.
 
+<a name='DiGi.Core.Classes.UniqueObjectValueCluster_TValue_.GetKey_1(TValue)'></a>
+
+## UniqueObjectValueCluster\<TValue\>\.GetKey\_1\(TValue\) Method
+
+Gets the first key of a value: a type reference to its runtime type\.
+
+```csharp
+protected override DiGi.Core.Classes.TypeReference? GetKey_1(TValue? value);
+```
+#### Parameters
+
+<a name='DiGi.Core.Classes.UniqueObjectValueCluster_TValue_.GetKey_1(TValue).value'></a>
+
+`value` [TValue](DiGi.Core.Classes.md#DiGi.Core.Classes.UniqueObjectValueCluster_TValue_.TValue 'DiGi\.Core\.Classes\.UniqueObjectValueCluster\<TValue\>\.TValue')
+
+The value to get the key from\.
+
+#### Returns
+[TypeReference](DiGi.Core.Classes.md#DiGi.Core.Classes.TypeReference 'DiGi\.Core\.Classes\.TypeReference')  
+The type reference, or null when [value](DiGi.Core.Classes.md#DiGi.Core.Classes.UniqueObjectValueCluster_TValue_.GetKey_1(TValue).value 'DiGi\.Core\.Classes\.UniqueObjectValueCluster\<TValue\>\.GetKey\_1\(TValue\)\.value') is null\.
+
+<a name='DiGi.Core.Classes.UniqueObjectValueCluster_TValue_.GetKey_2(TValue)'></a>
+
+## UniqueObjectValueCluster\<TValue\>\.GetKey\_2\(TValue\) Method
+
+Gets the second key of a value: its unique reference\.
+
+```csharp
+protected override DiGi.Core.Interfaces.IUniqueReference? GetKey_2(TValue? value);
+```
+#### Parameters
+
+<a name='DiGi.Core.Classes.UniqueObjectValueCluster_TValue_.GetKey_2(TValue).value'></a>
+
+`value` [TValue](DiGi.Core.Classes.md#DiGi.Core.Classes.UniqueObjectValueCluster_TValue_.TValue 'DiGi\.Core\.Classes\.UniqueObjectValueCluster\<TValue\>\.TValue')
+
+The value to get the key from\.
+
+#### Returns
+[IUniqueReference](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IUniqueReference 'DiGi\.Core\.Interfaces\.IUniqueReference')  
+The unique reference, or null when [value](DiGi.Core.Classes.md#DiGi.Core.Classes.UniqueObjectValueCluster_TValue_.GetKey_2(TValue).value 'DiGi\.Core\.Classes\.UniqueObjectValueCluster\<TValue\>\.GetKey\_2\(TValue\)\.value') is null\.
+
 <a name='DiGi.Core.Classes.UniqueObjectValueCluster_TValue_.GetTypeReferences()'></a>
 
 ## UniqueObjectValueCluster\<TValue\>\.GetTypeReferences\(\) Method
@@ -17042,6 +17149,20 @@ protected Value(TObject? value);
 `value` [TObject](DiGi.Core.Classes.md#DiGi.Core.Classes.Value_TObject_.TObject 'DiGi\.Core\.Classes\.Value\<TObject\>\.TObject')
 
 The value to wrap\.
+### Fields
+
+<a name='DiGi.Core.Classes.Value_TObject_.value'></a>
+
+## Value\<TObject\>\.value Field
+
+The wrapped value, serialized under the value property name\.
+
+```csharp
+protected TObject? value;
+```
+
+#### Field Value
+[TObject](DiGi.Core.Classes.md#DiGi.Core.Classes.Value_TObject_.TObject 'DiGi\.Core\.Classes\.Value\<TObject\>\.TObject')
 ### Properties
 
 <a name='DiGi.Core.Classes.Value_TObject_.ValueType'></a>

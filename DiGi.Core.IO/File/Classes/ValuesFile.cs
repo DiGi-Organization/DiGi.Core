@@ -169,6 +169,10 @@ namespace DiGi.Core.IO.File.Classes
             return result;
         }
 
+        /// <summary>
+        /// Releases the resources used by the values file by calling the base implementation; the held values are kept.
+        /// </summary>
+        /// <param name="disposing">true when called from <see cref="File.Dispose()"/>; false when called from a finalizer.</param>
         protected override void Dispose(bool disposing)
         {
             base.Dispose(disposing);
