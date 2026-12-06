@@ -38,32 +38,23 @@
         }
 
         /// <summary>
-        /// Determines whether two <see cref="SerializableValue"/> instances are not equal, comparing the held objects by reference.
+        /// Determines whether two <see cref="SerializableValue"/> instances are not equal; the negation of <c>==</c>.
         /// </summary>
         /// <param name="serializableValue_1">The first value to compare.</param>
         /// <param name="serializableValue_2">The second value to compare.</param>
-        /// <returns>true if exactly one is null or the held objects are different instances; otherwise, false.</returns>
+        /// <returns>true if exactly one is null or the held objects are not equal by value; otherwise, false.</returns>
         public static bool operator !=(SerializableValue? serializableValue_1, SerializableValue? serializableValue_2)
         {
-            if (serializableValue_1 is null && serializableValue_2 is null)
-            {
-                return false;
-            }
-
-            if (serializableValue_1 is null || serializableValue_2 is null)
-            {
-                return true;
-            }
-
-            return serializableValue_1.Value.value != serializableValue_2.Value.value;
+            return !(serializableValue_1 == serializableValue_2);
         }
 
         /// <summary>
-        /// Determines whether two <see cref="SerializableValue"/> instances are equal, comparing the held objects by reference.
+        /// Determines whether two <see cref="SerializableValue"/> instances are equal, comparing the held objects by value
+        /// (<see cref="object.Equals(object, object)"/>), so two strings with the same content are equal.
         /// </summary>
         /// <param name="serializableValue_1">The first value to compare.</param>
         /// <param name="serializableValue_2">The second value to compare.</param>
-        /// <returns>true if both are null or the held objects are the same instance (or both null); otherwise, false.</returns>
+        /// <returns>true if both are null or the held objects are equal by value (or both null); otherwise, false.</returns>
         public static bool operator ==(SerializableValue? serializableValue_1, SerializableValue? serializableValue_2)
         {
             if (serializableValue_1 is null && serializableValue_2 is null)
@@ -76,19 +67,20 @@
                 return false;
             }
 
-            return serializableValue_1.Value.value == serializableValue_2.Value.value;
+            return Equals(serializableValue_1.Value.value, serializableValue_2.Value.value);
         }
 
         /// <summary>
-        /// Determines whether the specified object is a <see cref="SerializableValue"/> whose held object has the same hash code.
+        /// Determines whether the specified object is a <see cref="SerializableValue"/> whose held object is equal by value
+        /// (<see cref="object.Equals(object, object)"/>), consistent with <c>==</c>.
         /// </summary>
         /// <param name="obj">The object to compare with this value.</param>
-        /// <returns>true if <paramref name="obj"/> is a <see cref="SerializableValue"/> with an equal hash code; otherwise, false.</returns>
+        /// <returns>true if <paramref name="obj"/> is a <see cref="SerializableValue"/> whose held object equals this one's (or both are null); otherwise, false.</returns>
         public override readonly bool Equals(object? obj)
         {
             if (obj is SerializableValue serializableValue)
             {
-                return serializableValue.GetHashCode() == GetHashCode();
+                return Equals(value, serializableValue.value);
             }
 
             return false;

@@ -5695,7 +5695,8 @@ public readonly struct SerializableValue
 
 ## SerializableValue\.Equals\(object\) Method
 
-Determines whether the specified object is a [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') whose held object has the same hash code\.
+Determines whether the specified object is a [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') whose held object is equal by value
+\([System\.Object\.Equals\(System\.Object,System\.Object\)](https://learn.microsoft.com/en-us/dotnet/api/system.object.equals#system-object-equals(system-object-system-object) 'System\.Object\.Equals\(System\.Object,System\.Object\)')\), consistent with `==`\.
 
 ```csharp
 public override bool Equals(object? obj);
@@ -5710,7 +5711,7 @@ The object to compare with this value\.
 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
-true if [obj](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue.Equals(object).obj 'DiGi\.Core\.Parameter\.Classes\.SerializableValue\.Equals\(object\)\.obj') is a [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') with an equal hash code; otherwise, false\.
+true if [obj](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue.Equals(object).obj 'DiGi\.Core\.Parameter\.Classes\.SerializableValue\.Equals\(object\)\.obj') is a [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') whose held object equals this one's \(or both are null\); otherwise, false\.
 
 <a name='DiGi.Core.Parameter.Classes.SerializableValue.GetHashCode()'></a>
 
@@ -5731,7 +5732,8 @@ The hash code of the held object, or \-1 when it is null\.
 
 ## SerializableValue\.operator ==\(Nullable\<SerializableValue\>, Nullable\<SerializableValue\>\) Operator
 
-Determines whether two [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') instances are equal, comparing the held objects by reference\.
+Determines whether two [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') instances are equal, comparing the held objects by value
+\([System\.Object\.Equals\(System\.Object,System\.Object\)](https://learn.microsoft.com/en-us/dotnet/api/system.object.equals#system-object-equals(system-object-system-object) 'System\.Object\.Equals\(System\.Object,System\.Object\)')\), so two strings with the same content are equal\.
 
 ```csharp
 public static bool operator ==(System.Nullable<DiGi.Core.Parameter.Classes.SerializableValue> serializableValue_1, System.Nullable<DiGi.Core.Parameter.Classes.SerializableValue> serializableValue_2);
@@ -5752,7 +5754,7 @@ The second value to compare\.
 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
-true if both are null or the held objects are the same instance \(or both null\); otherwise, false\.
+true if both are null or the held objects are equal by value \(or both null\); otherwise, false\.
 
 <a name='DiGi.Core.Parameter.Classes.SerializableValue.op_Implicitstring(System.Nullable_DiGi.Core.Parameter.Classes.SerializableValue_)'></a>
 
@@ -5800,7 +5802,7 @@ A [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes
 
 ## SerializableValue\.operator \!=\(Nullable\<SerializableValue\>, Nullable\<SerializableValue\>\) Operator
 
-Determines whether two [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') instances are not equal, comparing the held objects by reference\.
+Determines whether two [SerializableValue](DiGi.Core.Parameter.Classes.md#DiGi.Core.Parameter.Classes.SerializableValue 'DiGi\.Core\.Parameter\.Classes\.SerializableValue') instances are not equal; the negation of `==`\.
 
 ```csharp
 public static bool operator !=(System.Nullable<DiGi.Core.Parameter.Classes.SerializableValue> serializableValue_1, System.Nullable<DiGi.Core.Parameter.Classes.SerializableValue> serializableValue_2);
@@ -5821,4 +5823,4 @@ The second value to compare\.
 
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
-true if exactly one is null or the held objects are different instances; otherwise, false\.
+true if exactly one is null or the held objects are not equal by value; otherwise, false\.
