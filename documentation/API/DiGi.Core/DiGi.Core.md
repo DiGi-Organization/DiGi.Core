@@ -2249,7 +2249,8 @@ A string representing the MD5 checksum, or null if the input is null\.
 
 ## Query\.Clamp\<T\>\(this Range\<T\>, T, T\) Method
 
-Limits the values of a Range to be within the specified minimum and maximum values\.
+Limits both bounds of a [Range&lt;T&gt;](DiGi.Core.Classes.md#DiGi.Core.Classes.Range_T_ 'DiGi\.Core\.Classes\.Range\<T\>') to the interval from [min](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisDiGi.Core.Classes.Range_T_,T,T).min 'DiGi\.Core\.Query\.Clamp\<T\>\(this DiGi\.Core\.Classes\.Range\<T\>, T, T\)\.min') to [max](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisDiGi.Core.Classes.Range_T_,T,T).max 'DiGi\.Core\.Query\.Clamp\<T\>\(this DiGi\.Core\.Classes\.Range\<T\>, T, T\)\.max')
+with [Clamp&lt;T&gt;\(this T, T, T\)](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T) 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)')\.
 
 ```csharp
 public static DiGi.Core.Classes.Range<T>? Clamp<T>(this DiGi.Core.Classes.Range<T>? range, T min, T max);
@@ -2273,23 +2274,25 @@ The range to clamp\.
 
 `min` [T](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisDiGi.Core.Classes.Range_T_,T,T).T 'DiGi\.Core\.Query\.Clamp\<T\>\(this DiGi\.Core\.Classes\.Range\<T\>, T, T\)\.T')
 
-The minimal value\.
+The minimal value the clamped range may take\.
 
 <a name='DiGi.Core.Query.Clamp_T_(thisDiGi.Core.Classes.Range_T_,T,T).max'></a>
 
 `max` [T](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisDiGi.Core.Classes.Range_T_,T,T).T 'DiGi\.Core\.Query\.Clamp\<T\>\(this DiGi\.Core\.Classes\.Range\<T\>, T, T\)\.T')
 
-The maximal value\.
+The maximal value the clamped range may take\.
 
 #### Returns
 [DiGi\.Core\.Classes\.Range&lt;](DiGi.Core.Classes.md#DiGi.Core.Classes.Range_T_ 'DiGi\.Core\.Classes\.Range\<T\>')[T](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisDiGi.Core.Classes.Range_T_,T,T).T 'DiGi\.Core\.Query\.Clamp\<T\>\(this DiGi\.Core\.Classes\.Range\<T\>, T, T\)\.T')[&gt;](DiGi.Core.Classes.md#DiGi.Core.Classes.Range_T_ 'DiGi\.Core\.Classes\.Range\<T\>')  
-A new Range clamped to the specified limits, or null if the input range is null\.
+A new [Range&lt;T&gt;](DiGi.Core.Classes.md#DiGi.Core.Classes.Range_T_ 'DiGi\.Core\.Classes\.Range\<T\>') whose [Min](DiGi.Core.Classes.md#DiGi.Core.Classes.Range_T_.Min 'DiGi\.Core\.Classes\.Range\<T\>\.Min') and [Max](DiGi.Core.Classes.md#DiGi.Core.Classes.Range_T_.Max 'DiGi\.Core\.Classes\.Range\<T\>\.Max') are each limited to [min](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisDiGi.Core.Classes.Range_T_,T,T).min 'DiGi\.Core\.Query\.Clamp\<T\>\(this DiGi\.Core\.Classes\.Range\<T\>, T, T\)\.min') and [max](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisDiGi.Core.Classes.Range_T_,T,T).max 'DiGi\.Core\.Query\.Clamp\<T\>\(this DiGi\.Core\.Classes\.Range\<T\>, T, T\)\.max'), or [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null') when [range](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisDiGi.Core.Classes.Range_T_,T,T).range 'DiGi\.Core\.Query\.Clamp\<T\>\(this DiGi\.Core\.Classes\.Range\<T\>, T, T\)\.range') is [null](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/keywords/null 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/keywords/null')\.
 
 <a name='DiGi.Core.Query.Clamp_T_(thisT,T,T)'></a>
 
 ## Query\.Clamp\<T\>\(this T, T, T\) Method
 
-Limits given value to min and max
+Limits the given value to the interval from [min](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).min 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.min') to [max](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).max 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.max'), bounds included\.
+The values are compared with the dynamic `<` and `>` operators, so a [T](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).T 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.T')
+without them fails at run time, not at compile time\.
 
 ```csharp
 public static T Clamp<T>(this T value, T min, T max);
@@ -2307,23 +2310,23 @@ The type of the values being clamped\.
 
 `value` [T](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).T 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.T')
 
-Value to be clamped
+The value to be clamped\.
 
 <a name='DiGi.Core.Query.Clamp_T_(thisT,T,T).min'></a>
 
 `min` [T](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).T 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.T')
 
-Minimal Value
+The minimal value the result may take\.
 
 <a name='DiGi.Core.Query.Clamp_T_(thisT,T,T).max'></a>
 
 `max` [T](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).T 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.T')
 
-Maximal Value
+The maximal value the result may take\.
 
 #### Returns
 [T](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).T 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.T')  
-Clamp value
+[min](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).min 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.min') when [value](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).value 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.value') is less than [min](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).min 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.min'), [max](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).max 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.max') when [value](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).value 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.value') is greater than [max](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).max 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.max'), and [value](DiGi.Core.md#DiGi.Core.Query.Clamp_T_(thisT,T,T).value 'DiGi\.Core\.Query\.Clamp\<T\>\(this T, T, T\)\.value') itself when it already lies between the two bounds \(bounds included\)\.
 
 <a name='DiGi.Core.Query.Clone_T_(thisSystem.Collections.Generic.IEnumerable_T_)'></a>
 

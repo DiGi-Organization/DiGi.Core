@@ -5,13 +5,15 @@ namespace DiGi.Core
     public static partial class Query
     {
         /// <summary>
-        /// Limits given value to min and max
+        /// Limits the given value to the interval from <paramref name="min"/> to <paramref name="max"/>, bounds included.
+        /// The values are compared with the dynamic <c>&lt;</c> and <c>&gt;</c> operators, so a <typeparamref name="T"/>
+        /// without them fails at run time, not at compile time.
         /// </summary>
         /// <typeparam name="T">The type of the values being clamped.</typeparam>
-        /// <param name="value">Value to be clamped</param>
-        /// <param name="min">Minimal Value</param>
-        /// <param name="max">Maximal Value</param>
-        /// <returns>Clamp value</returns>
+        /// <param name="value">The value to be clamped.</param>
+        /// <param name="min">The minimal value the result may take.</param>
+        /// <param name="max">The maximal value the result may take.</param>
+        /// <returns><paramref name="min"/> when <paramref name="value"/> is less than <paramref name="min"/>, <paramref name="max"/> when <paramref name="value"/> is greater than <paramref name="max"/>, and <paramref name="value"/> itself when it already lies between the two bounds (bounds included).</returns>
         public static T Clamp<T>(this T value, T min, T max)
         {
             if ((dynamic)value! < (dynamic)min!)
@@ -28,13 +30,14 @@ namespace DiGi.Core
         }
 
         /// <summary>
-        /// Limits the values of a Range to be within the specified minimum and maximum values.
+        /// Limits both bounds of a <see cref="Range{T}"/> to the interval from <paramref name="min"/> to <paramref name="max"/>
+        /// with <see cref="Clamp{T}(T, T, T)"/>.
         /// </summary>
         /// <typeparam name="T">The type of the range elements.</typeparam>
         /// <param name="range">The range to clamp.</param>
-        /// <param name="min">The minimal value.</param>
-        /// <param name="max">The maximal value.</param>
-        /// <returns>A new Range clamped to the specified limits, or null if the input range is null.</returns>
+        /// <param name="min">The minimal value the clamped range may take.</param>
+        /// <param name="max">The maximal value the clamped range may take.</param>
+        /// <returns>A new <see cref="Range{T}"/> whose <see cref="Range{T}.Min"/> and <see cref="Range{T}.Max"/> are each limited to <paramref name="min"/> and <paramref name="max"/>, or <see langword="null"/> when <paramref name="range"/> is <see langword="null"/>.</returns>
         public static Range<T>? Clamp<T>(this Range<T>? range, T min, T max)
         {
             if (range is null)
