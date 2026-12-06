@@ -10251,6 +10251,88 @@ Implements [ToJsonObject\(\)](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISeri
 [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject')  
 A [System\.Text\.Json\.Nodes\.JsonObject](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonobject 'System\.Text\.Json\.Nodes\.JsonObject') representation of the current instance, or null\.
 
+<a name='DiGi.Core.Classes.SerializableObjectMatch'></a>
+
+## SerializableObjectMatch Class
+
+A serializable object found in a JSON tree, with its location and resolved type\.
+
+```csharp
+public class SerializableObjectMatch
+```
+
+Inheritance [System\.Object](https://learn.microsoft.com/en-us/dotnet/api/system.object 'System\.Object') → SerializableObjectMatch
+### Constructors
+
+<a name='DiGi.Core.Classes.SerializableObjectMatch.SerializableObjectMatch(string,System.Type,DiGi.Core.Interfaces.ISerializableObject)'></a>
+
+## SerializableObjectMatch\(string, Type, ISerializableObject\) Constructor
+
+Initializes a new instance of the [SerializableObjectMatch](DiGi.Core.Classes.md#DiGi.Core.Classes.SerializableObjectMatch 'DiGi\.Core\.Classes\.SerializableObjectMatch') class\.
+
+```csharp
+public SerializableObjectMatch(string pointer, System.Type type, DiGi.Core.Interfaces.ISerializableObject serializableObject);
+```
+#### Parameters
+
+<a name='DiGi.Core.Classes.SerializableObjectMatch.SerializableObjectMatch(string,System.Type,DiGi.Core.Interfaces.ISerializableObject).pointer'></a>
+
+`pointer` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The RFC 6901 JSON Pointer of the matched object from the root; an empty string for the root itself\.
+
+<a name='DiGi.Core.Classes.SerializableObjectMatch.SerializableObjectMatch(string,System.Type,DiGi.Core.Interfaces.ISerializableObject).type'></a>
+
+`type` [System\.Type](https://learn.microsoft.com/en-us/dotnet/api/system.type 'System\.Type')
+
+The type resolved from the object's type name\.
+
+<a name='DiGi.Core.Classes.SerializableObjectMatch.SerializableObjectMatch(string,System.Type,DiGi.Core.Interfaces.ISerializableObject).serializableObject'></a>
+
+`serializableObject` [ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject')
+
+The deserialized object\.
+### Properties
+
+<a name='DiGi.Core.Classes.SerializableObjectMatch.Pointer'></a>
+
+## SerializableObjectMatch\.Pointer Property
+
+Gets the RFC 6901 JSON Pointer of the matched object from the root; an empty string for the root itself\.
+
+```csharp
+public string Pointer { get; }
+```
+
+#### Property Value
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+<a name='DiGi.Core.Classes.SerializableObjectMatch.SerializableObject'></a>
+
+## SerializableObjectMatch\.SerializableObject Property
+
+Gets the deserialized object\.
+
+```csharp
+public DiGi.Core.Interfaces.ISerializableObject SerializableObject { get; }
+```
+
+#### Property Value
+[ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject')
+
+<a name='DiGi.Core.Classes.SerializableObjectMatch.Type'></a>
+
+## SerializableObjectMatch\.Type Property
+
+Gets the type resolved from the object's type name\.
+
+```csharp
+public System.Type Type { get; }
+```
+
+#### Property Value
+[System\.Type](https://learn.microsoft.com/en-us/dotnet/api/system.type 'System\.Type')
+
 <a name='DiGi.Core.Classes.SerializableObjectValueCluster_TKey_1,TKey_2,TValue_'></a>
 
 ## SerializableObjectValueCluster\<TKey\_1,TKey\_2,TValue\> Class

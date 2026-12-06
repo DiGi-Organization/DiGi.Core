@@ -1524,6 +1524,43 @@ The JSON object to convert into a serializable object\.
 [T](DiGi.Core.md#DiGi.Core.Create.SerializableObject_T_(thisSystem.Text.Json.Nodes.JsonObject).T 'DiGi\.Core\.Create\.SerializableObject\<T\>\(this System\.Text\.Json\.Nodes\.JsonObject\)\.T')  
 A serializable object of type [T](DiGi.Core.md#DiGi.Core.Create.SerializableObject_T_(thisSystem.Text.Json.Nodes.JsonObject).T 'DiGi\.Core\.Create\.SerializableObject\<T\>\(this System\.Text\.Json\.Nodes\.JsonObject\)\.T'), or null if the conversion fails\.
 
+<a name='DiGi.Core.Create.SerializableObjectMatches(thisSystem.Text.Json.Nodes.JsonNode,System.Func_System.Type,bool_,System.Threading.CancellationToken)'></a>
+
+## Create\.SerializableObjectMatches\(this JsonNode, Func\<Type,bool\>, CancellationToken\) Method
+
+Finds serializable objects anywhere in a JSON tree, in document order\. A JSON object whose type name resolves to a
+type accepted by [func](DiGi.Core.md#DiGi.Core.Create.SerializableObjectMatches(thisSystem.Text.Json.Nodes.JsonNode,System.Func_System.Type,bool_,System.Threading.CancellationToken).func 'DiGi\.Core\.Create\.SerializableObjectMatches\(this System\.Text\.Json\.Nodes\.JsonNode, System\.Func\<System\.Type,bool\>, System\.Threading\.CancellationToken\)\.func') is deserialized and its children are not walked; every other object and
+array is walked\. The walk is iterative, so deeply nested input cannot overflow the call stack\. Type names are
+resolved with [Type\(this string, bool\)](DiGi.Core.md#DiGi.Core.Query.Type(thisstring,bool) 'DiGi\.Core\.Query\.Type\(this string, bool\)'), which finds types in loaded assemblies only: callers must
+load the assemblies of the types they expect before calling this method\.
+
+```csharp
+public static System.Collections.Generic.List<DiGi.Core.Classes.SerializableObjectMatch>? SerializableObjectMatches(this System.Text.Json.Nodes.JsonNode? jsonNode, System.Func<System.Type,bool>? func, System.Threading.CancellationToken cancellationToken=default(System.Threading.CancellationToken));
+```
+#### Parameters
+
+<a name='DiGi.Core.Create.SerializableObjectMatches(thisSystem.Text.Json.Nodes.JsonNode,System.Func_System.Type,bool_,System.Threading.CancellationToken).jsonNode'></a>
+
+`jsonNode` [System\.Text\.Json\.Nodes\.JsonNode](https://learn.microsoft.com/en-us/dotnet/api/system.text.json.nodes.jsonnode 'System\.Text\.Json\.Nodes\.JsonNode')
+
+The root of the JSON tree\.
+
+<a name='DiGi.Core.Create.SerializableObjectMatches(thisSystem.Text.Json.Nodes.JsonNode,System.Func_System.Type,bool_,System.Threading.CancellationToken).func'></a>
+
+`func` [System\.Func&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')[System\.Type](https://learn.microsoft.com/en-us/dotnet/api/system.type 'System\.Type')[,](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.func-2 'System\.Func\`2')
+
+Decides whether objects of a resolved type are matched; null matches every type implementing [ISerializableObject](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ISerializableObject 'DiGi\.Core\.Interfaces\.ISerializableObject')\.
+
+<a name='DiGi.Core.Create.SerializableObjectMatches(thisSystem.Text.Json.Nodes.JsonNode,System.Func_System.Type,bool_,System.Threading.CancellationToken).cancellationToken'></a>
+
+`cancellationToken` [System\.Threading\.CancellationToken](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtoken 'System\.Threading\.CancellationToken')
+
+The token to monitor for cancellation requests\.
+
+#### Returns
+[System\.Collections\.Generic\.List&lt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')[SerializableObjectMatch](DiGi.Core.Classes.md#DiGi.Core.Classes.SerializableObjectMatch 'DiGi\.Core\.Classes\.SerializableObjectMatch')[&gt;](https://learn.microsoft.com/en-us/dotnet/api/system.collections.generic.list-1 'System\.Collections\.Generic\.List\`1')  
+The matches with their RFC 6901 JSON Pointers, an empty list when nothing matched, or null when [jsonNode](DiGi.Core.md#DiGi.Core.Create.SerializableObjectMatches(thisSystem.Text.Json.Nodes.JsonNode,System.Func_System.Type,bool_,System.Threading.CancellationToken).jsonNode 'DiGi\.Core\.Create\.SerializableObjectMatches\(this System\.Text\.Json\.Nodes\.JsonNode, System\.Func\<System\.Type,bool\>, System\.Threading\.CancellationToken\)\.jsonNode') is null\.
+
 <a name='DiGi.Core.Create.SerializableObjects_T_(thisSystem.Text.Json.Nodes.JsonArray)'></a>
 
 ## Create\.SerializableObjects\<T\>\(this JsonArray\) Method
@@ -3835,6 +3872,33 @@ The complex number to check\.
 #### Returns
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')  
 [true](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool') when both components are finite; otherwise, [false](https://docs.microsoft.com/en-us/dotnet/csharp/language-reference/builtin-types/bool 'https://docs\.microsoft\.com/en\-us/dotnet/csharp/language\-reference/builtin\-types/bool')\.
+
+<a name='DiGi.Core.Query.JsonPointer(string,string)'></a>
+
+## Query\.JsonPointer\(string, string\) Method
+
+Appends one reference token to an RFC 6901 JSON Pointer, escaping '~' as "~0" and '/' as "~1"\.
+
+```csharp
+public static string JsonPointer(string? pointer, string? token);
+```
+#### Parameters
+
+<a name='DiGi.Core.Query.JsonPointer(string,string).pointer'></a>
+
+`pointer` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The pointer to extend; null or empty for the root\.
+
+<a name='DiGi.Core.Query.JsonPointer(string,string).token'></a>
+
+`token` [System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')
+
+The reference token to append \(a property name, or an array index as invariant\-culture text\); null is treated as empty\.
+
+#### Returns
+[System\.String](https://learn.microsoft.com/en-us/dotnet/api/system.string 'System\.String')  
+The extended JSON Pointer\.
 
 <a name='DiGi.Core.Query.JsonValueKind(thisobject)'></a>
 
