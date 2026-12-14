@@ -239,13 +239,26 @@ DiGi.Core.Enums.CancelableBackgroundTaskStatus CancelableBackgroundTaskStatus { 
 
 #### Property Value
 [CancelableBackgroundTaskStatus](DiGi.Core.Enums.md#DiGi.Core.Enums.CancelableBackgroundTaskStatus 'DiGi\.Core\.Enums\.CancelableBackgroundTaskStatus')
+
+<a name='DiGi.Core.Interfaces.ICancelableBackgroundTask.IsCancelling'></a>
+
+## ICancelableBackgroundTask\.IsCancelling Property
+
+Gets a value indicating whether a cancellation requested through [StopAsync\(\)](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICancelableBackgroundTask.StopAsync() 'DiGi\.Core\.Interfaces\.ICancelableBackgroundTask\.StopAsync\(\)') is still draining in the background \(DiGi\.Core\#15\)\.
+
+```csharp
+bool IsCancelling { get; }
+```
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 ### Methods
 
 <a name='DiGi.Core.Interfaces.ICancelableBackgroundTask.StopAsync()'></a>
 
 ## ICancelableBackgroundTask\.StopAsync\(\) Method
 
-Asynchronously stops the background task\.
+Requests cancellation of the background task and returns without waiting for the run to finish \(DiGi\.Core\#15\)\.
 
 ```csharp
 System.Threading.Tasks.Task StopAsync();
@@ -253,7 +266,7 @@ System.Threading.Tasks.Task StopAsync();
 
 #### Returns
 [System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')  
-A task that represents the asynchronous stop operation\.
+A task that completes once cancellation has been requested, not when the drained run ends; observe [IsCancelling](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICancelableBackgroundTask.IsCancelling 'DiGi\.Core\.Interfaces\.ICancelableBackgroundTask\.IsCancelling') or the run's completion for the end of the drain\.
 
 <a name='DiGi.Core.Interfaces.ICancellableWorker'></a>
 

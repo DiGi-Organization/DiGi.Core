@@ -1205,6 +1205,19 @@ private bool isCanceled;
 
 #### Field Value
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
+<a name='DiGi.Core.Classes.CancelableBackgroundTask.isCancelling'></a>
+
+## CancelableBackgroundTask\.isCancelling Field
+
+Indicates whether a cancellation requested through [Stop\(\)](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.Stop() 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.Stop\(\)') or [StopAsync\(\)](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.StopAsync() 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.StopAsync\(\)') is still draining\.
+
+```csharp
+private bool isCancelling;
+```
+
+#### Field Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 ### Properties
 
 <a name='DiGi.Core.Classes.CancelableBackgroundTask.CancelableBackgroundTaskStatus'></a>
@@ -1212,6 +1225,8 @@ private bool isCanceled;
 ## CancelableBackgroundTask\.CancelableBackgroundTaskStatus Property
 
 Gets the current status of the cancelable background task\.
+
+A run whose stop is still draining reports [Cancelling](DiGi.Core.Enums.md#DiGi.Core.Enums.CancelableBackgroundTaskStatus.Cancelling 'DiGi\.Core\.Enums\.CancelableBackgroundTaskStatus\.Cancelling').
 
 A run stopped by [Stop\(\)](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.Stop() 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.Stop\(\)') or [StopAsync\(\)](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.StopAsync() 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.StopAsync\(\)') reports
             [Canceled](DiGi.Core.Enums.md#DiGi.Core.Enums.CancelableBackgroundTaskStatus.Canceled 'DiGi\.Core\.Enums\.CancelableBackgroundTaskStatus\.Canceled') until the next [Start\(\)](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.Start() 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.Start\(\)').
@@ -1242,14 +1257,31 @@ public bool IsCanceled { get; }
 #### Property Value
 [System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
 
+<a name='DiGi.Core.Classes.CancelableBackgroundTask.IsCancelling'></a>
+
+## CancelableBackgroundTask\.IsCancelling Property
+
+Gets a value indicating whether a cancellation requested through [Stop\(\)](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.Stop() 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.Stop\(\)') or [StopAsync\(\)](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.StopAsync() 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.StopAsync\(\)') is still draining \(DiGi\.Core\#15\)\.
+
+True from the request until the run has finished and its cancellation source has been cleaned up; a task stopped by its operator reports [Cancelling](DiGi.Core.Enums.md#DiGi.Core.Enums.CancelableBackgroundTaskStatus.Cancelling 'DiGi\.Core\.Enums\.CancelableBackgroundTaskStatus\.Cancelling') for as long as it holds. Reset by [Start\(\)](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.Start() 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.Start\(\)').
+
+```csharp
+public bool IsCancelling { get; }
+```
+
+Implements [IsCancelling](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICancelableBackgroundTask.IsCancelling 'DiGi\.Core\.Interfaces\.ICancelableBackgroundTask\.IsCancelling')
+
+#### Property Value
+[System\.Boolean](https://learn.microsoft.com/en-us/dotnet/api/system.boolean 'System\.Boolean')
+
 <a name='DiGi.Core.Classes.CancelableBackgroundTask.WasCanceled'></a>
 
 ## CancelableBackgroundTask\.WasCanceled Property
 
 Gets a value indicating whether the task was cancelled before it reported failure\.
 
-Read while the run is still finishing - [Stop\(\)](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.Stop() 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.Stop\(\)') and [StopAsync\(\)](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.StopAsync() 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.StopAsync\(\)') await the
-            run before they clean the source up - so a run stopped by its operator is recognized as cancelled and
+Read while the run is still finishing - its source is cleaned up in a continuation that runs only
+            after the run has ended - so a run stopped by its operator is recognized as cancelled and
             is not wrapped as a [BackgroundTaskFailureException](DiGi.Core.Classes.md#DiGi.Core.Classes.BackgroundTaskFailureException 'DiGi\.Core\.Classes\.BackgroundTaskFailureException') for having returned false.
 
 Only a cancellation requested through this task's own source counts: an
@@ -1288,6 +1320,33 @@ The completed task is kept, so the status reports the outcome of the last run un
 ```csharp
 private void Cleanup();
 ```
+
+<a name='DiGi.Core.Classes.CancelableBackgroundTask.CompleteStopAsync(System.Threading.CancellationTokenSource,System.Threading.Tasks.Task)'></a>
+
+## CancelableBackgroundTask\.CompleteStopAsync\(CancellationTokenSource, Task\) Method
+
+Awaits the drained run, then \- only while its source is still the current one \- cleans it up, clears [IsCancelling](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.IsCancelling 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.IsCancelling') and raises [Canceled](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.Canceled 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.Canceled') \(DiGi\.Core\#15\)\.
+
+```csharp
+private System.Threading.Tasks.Task CompleteStopAsync(System.Threading.CancellationTokenSource cancellationTokenSource_Temp, System.Threading.Tasks.Task task_Temp);
+```
+#### Parameters
+
+<a name='DiGi.Core.Classes.CancelableBackgroundTask.CompleteStopAsync(System.Threading.CancellationTokenSource,System.Threading.Tasks.Task).cancellationTokenSource_Temp'></a>
+
+`cancellationTokenSource_Temp` [System\.Threading\.CancellationTokenSource](https://learn.microsoft.com/en-us/dotnet/api/system.threading.cancellationtokensource 'System\.Threading\.CancellationTokenSource')
+
+The source the stop was requested on\.
+
+<a name='DiGi.Core.Classes.CancelableBackgroundTask.CompleteStopAsync(System.Threading.CancellationTokenSource,System.Threading.Tasks.Task).task_Temp'></a>
+
+`task_Temp` [System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')
+
+The run to drain\.
+
+#### Returns
+[System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')  
+A task that completes once the drain has been finished and reported\.
 
 <a name='DiGi.Core.Classes.CancelableBackgroundTask.ExecuteAsync()'></a>
 
@@ -1359,6 +1418,16 @@ Raises the Cancelling event\.
 protected virtual void OnCancelling();
 ```
 
+<a name='DiGi.Core.Classes.CancelableBackgroundTask.RequestStop()'></a>
+
+## CancelableBackgroundTask\.RequestStop\(\) Method
+
+Requests cancellation once: a repeated stop is a no\-op, a run that already finished on its own is only cleaned up, then [Cancelling](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.Cancelling 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.Cancelling') is raised, the source cancelled and the drain handed to [CompleteStopAsync\(CancellationTokenSource, Task\)](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.CompleteStopAsync(System.Threading.CancellationTokenSource,System.Threading.Tasks.Task) 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.CompleteStopAsync\(System\.Threading\.CancellationTokenSource, System\.Threading\.Tasks\.Task\)') \(DiGi\.Core\#15\)\.
+
+```csharp
+private void RequestStop();
+```
+
 <a name='DiGi.Core.Classes.CancelableBackgroundTask.Start()'></a>
 
 ## CancelableBackgroundTask\.Start\(\) Method
@@ -1375,7 +1444,9 @@ Implements [Start\(\)](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.IBackgroundT
 
 ## CancelableBackgroundTask\.Stop\(\) Method
 
-Stops the background task synchronously by canceling and waiting for completion\.
+Requests cancellation of the background task and returns without waiting for the run to finish \(DiGi\.Core\#15\)\.
+
+The run drains in the background: [IsCancelling](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.IsCancelling 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.IsCancelling') stays true until it ends, the [Cancelling](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.Cancelling 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.Cancelling') event fires here and the [Canceled](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.Canceled 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.Canceled') event once the drain has completed.
 
 ```csharp
 public void Stop();
@@ -1385,7 +1456,9 @@ public void Stop();
 
 ## CancelableBackgroundTask\.StopAsync\(\) Method
 
-Stops the background task asynchronously by canceling and waiting for completion\.
+Requests cancellation of the background task and returns without waiting for the run to finish \(DiGi\.Core\#15\)\.
+
+Same as [Stop\(\)](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.Stop() 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.Stop\(\)'); the returned task completes once the cancellation request has been made, not when the drained run ends.
 
 ```csharp
 public System.Threading.Tasks.Task StopAsync();
@@ -1395,7 +1468,7 @@ Implements [StopAsync\(\)](DiGi.Core.Interfaces.md#DiGi.Core.Interfaces.ICancela
 
 #### Returns
 [System\.Threading\.Tasks\.Task](https://learn.microsoft.com/en-us/dotnet/api/system.threading.tasks.task 'System\.Threading\.Tasks\.Task')  
-A task that represents the asynchronous stop operation\.
+A task that completes once cancellation has been requested; observe [IsCancelling](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.IsCancelling 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.IsCancelling'), the [Canceled](DiGi.Core.Classes.md#DiGi.Core.Classes.CancelableBackgroundTask.Canceled 'DiGi\.Core\.Classes\.CancelableBackgroundTask\.Canceled') event or [Stopped](DiGi.Core.Classes.md#DiGi.Core.Classes.BackgroundTask.Stopped 'DiGi\.Core\.Classes\.BackgroundTask\.Stopped') for the end of the drain\.
 ### Events
 
 <a name='DiGi.Core.Classes.CancelableBackgroundTask.Canceled'></a>

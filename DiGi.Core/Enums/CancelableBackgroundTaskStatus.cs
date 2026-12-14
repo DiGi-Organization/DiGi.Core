@@ -24,6 +24,9 @@ namespace DiGi.Core.Enums
         [Description("Idle")] Idle,
 
         /// <summary>Failed</summary>
-        [Description("Failed")] Failed
+        [Description("Failed")] Failed,
+
+        /// <summary>Cancelling</summary>
+        [Description("Cancelling")] Cancelling
     }
 }

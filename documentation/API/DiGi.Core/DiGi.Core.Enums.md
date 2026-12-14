@@ -91,6 +91,12 @@ Idle
 
 Failed
 
+<a name='DiGi.Core.Enums.CancelableBackgroundTaskStatus.Cancelling'></a>
+
+`Cancelling` 6
+
+Cancelling
+
 <a name='DiGi.Core.Enums.ColorSchemeType'></a>
 
 ## ColorSchemeType Enum

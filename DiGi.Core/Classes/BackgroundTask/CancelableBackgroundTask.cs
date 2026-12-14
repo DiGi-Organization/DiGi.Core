@@ -24,6 +24,11 @@ namespace DiGi.Core.Classes
         private bool isCanceled;
 
         /// <summary>
+        /// Indicates whether a cancellation requested through <see cref="Stop"/> or <see cref="StopAsync"/> is still draining.
+        /// </summary>
+        private bool isCancelling;
+
+        /// <summary>
         /// Occurs when the task has been canceled.
         /// </summary>
         public event EventHandler? Canceled;
@@ -35,6 +40,7 @@ namespace DiGi.Core.Classes
 
         /// <summary>
         /// Gets the current status of the cancelable background task.
+        /// <para>A run whose stop is still draining reports <see cref="CancelableBackgroundTaskStatus.Cancelling"/>.</para>
         /// <para>A run stopped by <see cref="Stop"/> or <see cref="StopAsync"/> reports
         /// <see cref="CancelableBackgroundTaskStatus.Canceled"/> until the next <see cref="Start"/>.</para>
         /// </summary>
@@ -44,6 +50,11 @@ namespace DiGi.Core.Classes
             {
                 if (IsRunning)
                 {
+                    if (IsCancelling)
+                    {
+                        return CancelableBackgroundTaskStatus.Cancelling;
+                    }
+
                     return CancelableBackgroundTaskStatus.Running;
                 }
 
@@ -68,8 +79,8 @@ namespace DiGi.Core.Classes
 
         /// <summary>
         /// Gets a value indicating whether the task was cancelled before it reported failure.
-        /// <para>Read while the run is still finishing - <see cref="Stop"/> and <see cref="StopAsync"/> await the
-        /// run before they clean the source up - so a run stopped by its operator is recognized as cancelled and
+        /// <para>Read while the run is still finishing - its source is cleaned up in a continuation that runs only
+        /// after the run has ended - so a run stopped by its operator is recognized as cancelled and
         /// is not wrapped as a <see cref="BackgroundTaskFailureException"/> for having returned false.</para>
         /// <para>Only a cancellation requested through this task's own source counts: an
         /// <see cref="OperationCanceledException"/> raised inside the run for another reason, such as a request
@@ -95,6 +106,21 @@ namespace DiGi.Core.Classes
         }
 
         /// <summary>
+        /// Gets a value indicating whether a cancellation requested through <see cref="Stop"/> or <see cref="StopAsync"/> is still draining (DiGi.Core#15).
+        /// <para>True from the request until the run has finished and its cancellation source has been cleaned up; a task stopped by its operator reports <see cref="CancelableBackgroundTaskStatus.Cancelling"/> for as long as it holds. Reset by <see cref="Start"/>.</para>
+        /// </summary>
+        public bool IsCancelling
+        {
+            get
+            {
+                lock (lockObject)
+                {
+                    return isCancelling;
+                }
+            }
+        }
+
+        /// <summary>
         /// Starts the background task execution synchronously.
         /// </summary>
         public override void Start()
@@ -111,6 +137,7 @@ namespace DiGi.Core.Classes
                 cancellationTokenSource?.Dispose();
 
                 isCanceled = false;
+                isCancelling = false;
                 cancellationTokenSource = new CancellationTokenSource();
 
                 base.Start();
@@ -118,86 +145,24 @@ namespace DiGi.Core.Classes
         }
 
         /// <summary>
-        /// Stops the background task synchronously by canceling and waiting for completion.
+        /// Requests cancellation of the background task and returns without waiting for the run to finish (DiGi.Core#15).
+        /// <para>The run drains in the background: <see cref="IsCancelling"/> stays true until it ends, the <see cref="Cancelling"/> event fires here and the <see cref="Canceled"/> event once the drain has completed.</para>
         /// </summary>
         public void Stop()
         {
-            CancellationTokenSource? cancellationTokenSource_Temp;
-            Task? task_Temp;
-
-            lock (lockObject)
-            {
-                cancellationTokenSource_Temp = cancellationTokenSource;
-                task_Temp = Task;
-            }
-
-            if (cancellationTokenSource_Temp == null || task_Temp == null)
-            {
-                return;
-            }
-
-            OnStopping();
-            cancellationTokenSource_Temp.Cancel();
-
-            try
-            {
-                task_Temp.GetAwaiter().GetResult();
-                if (cancellationTokenSource_Temp.IsCancellationRequested)
-                {
-                    OnCanceled();
-                }
-            }
-            catch (OperationCanceledException)
-            {
-                OnCanceled();
-            }
-            finally
-            {
-                Cleanup();
-                OnStopped();
-            }
+            RequestStop();
         }
 
         /// <summary>
-        /// Stops the background task asynchronously by canceling and waiting for completion.
+        /// Requests cancellation of the background task and returns without waiting for the run to finish (DiGi.Core#15).
+        /// <para>Same as <see cref="Stop"/>; the returned task completes once the cancellation request has been made, not when the drained run ends.</para>
         /// </summary>
-        /// <returns>A task that represents the asynchronous stop operation.</returns>
-        public async Task StopAsync()
+        /// <returns>A task that completes once cancellation has been requested; observe <see cref="IsCancelling"/>, the <see cref="Canceled"/> event or <see cref="BackgroundTask.Stopped"/> for the end of the drain.</returns>
+        public Task StopAsync()
         {
-            CancellationTokenSource? cancellationTokenSource_Temp;
-            Task? task_Temp;
+            RequestStop();
 
-            lock (lockObject)
-            {
-                cancellationTokenSource_Temp = cancellationTokenSource;
-                task_Temp = Task;
-            }
-
-            if (cancellationTokenSource_Temp == null || task_Temp == null)
-            {
-                return;
-            }
-
-            OnCancelling();
-
-            cancellationTokenSource_Temp.Cancel();
-
-            try
-            {
-                await task_Temp;
-                if (cancellationTokenSource_Temp.IsCancellationRequested)
-                {
-                    OnCanceled();
-                }
-            }
-            catch (OperationCanceledException)
-            {
-                OnCanceled();
-            }
-            finally
-            {
-                Cleanup();
-            }
+            return Task.CompletedTask;
         }
 
         /// <summary>
@@ -296,6 +261,81 @@ namespace DiGi.Core.Classes
             lock (lockObject)
             {
                 isCanceled = true;
+            }
+        }
+
+        /// <summary>
+        /// Requests cancellation once: a repeated stop is a no-op, a run that already finished on its own is only cleaned up, then <see cref="Cancelling"/> is raised, the source cancelled and the drain handed to <see cref="CompleteStopAsync"/> (DiGi.Core#15).
+        /// </summary>
+        private void RequestStop()
+        {
+            CancellationTokenSource? cancellationTokenSource_Temp;
+            Task? task_Temp;
+
+            lock (lockObject)
+            {
+                cancellationTokenSource_Temp = cancellationTokenSource;
+                task_Temp = Task;
+
+                if (cancellationTokenSource_Temp == null || task_Temp == null || isCancelling)
+                {
+                    return;
+                }
+
+                if (task_Temp.IsCompleted)
+                {
+                    // The run finished on its own and its source only waits for the next Start: disposing it here is
+                    // cleanup, not a cancellation - raising Canceled would report a stop nobody requested (DiGi.Core#15).
+                    Cleanup();
+                    return;
+                }
+
+                isCancelling = true;
+            }
+
+            OnCancelling();
+            cancellationTokenSource_Temp.Cancel();
+
+            _ = CompleteStopAsync(cancellationTokenSource_Temp, task_Temp);
+        }
+
+        /// <summary>
+        /// Awaits the drained run, then - only while its source is still the current one - cleans it up, clears <see cref="IsCancelling"/> and raises <see cref="Canceled"/> (DiGi.Core#15).
+        /// </summary>
+        /// <param name="cancellationTokenSource_Temp">The source the stop was requested on.</param>
+        /// <param name="task_Temp">The run to drain.</param>
+        /// <returns>A task that completes once the drain has been finished and reported.</returns>
+        private async Task CompleteStopAsync(CancellationTokenSource cancellationTokenSource_Temp, Task task_Temp)
+        {
+            try
+            {
+                await task_Temp;
+            }
+            catch (Exception)
+            {
+                // The run records its own outcome; a fault here must not escape as an unobserved continuation task.
+            }
+
+            bool raiseCanceled;
+
+            lock (lockObject)
+            {
+                // A restart can replace the source between the run's end and this continuation: then Start owns the
+                // cleanup and the new run's state, and a Canceled for the old run would be stale.
+                if (!ReferenceEquals(cancellationTokenSource, cancellationTokenSource_Temp))
+                {
+                    return;
+                }
+
+                raiseCanceled = cancellationTokenSource_Temp.IsCancellationRequested;
+
+                Cleanup();
+                isCancelling = false;
+            }
+
+            if (raiseCanceled)
+            {
+                OnCanceled();
             }
         }
     }
