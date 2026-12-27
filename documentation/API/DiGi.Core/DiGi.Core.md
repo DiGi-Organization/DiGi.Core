@@ -1524,6 +1524,10 @@ The JSON object to convert into a serializable object\.
 [T](DiGi.Core.md#DiGi.Core.Create.SerializableObject_T_(thisSystem.Text.Json.Nodes.JsonObject).T 'DiGi\.Core\.Create\.SerializableObject\<T\>\(this System\.Text\.Json\.Nodes\.JsonObject\)\.T')  
 A serializable object of type [T](DiGi.Core.md#DiGi.Core.Create.SerializableObject_T_(thisSystem.Text.Json.Nodes.JsonObject).T 'DiGi\.Core\.Create\.SerializableObject\<T\>\(this System\.Text\.Json\.Nodes\.JsonObject\)\.T'), or null if the conversion fails\.
 
+### Remarks
+When the type named by the JSON object, or [T](DiGi.Core.md#DiGi.Core.Create.SerializableObject_T_(thisSystem.Text.Json.Nodes.JsonObject).T 'DiGi\.Core\.Create\.SerializableObject\<T\>\(this System\.Text\.Json\.Nodes\.JsonObject\)\.T') for an object without a type name, cannot be instantiated
+\(unknown, abstract or an interface\), a [SerializableObjectWrapper](DiGi.Core.Classes.md#DiGi.Core.Classes.SerializableObjectWrapper 'DiGi\.Core\.Classes\.SerializableObjectWrapper') is returned if it is a [T](DiGi.Core.md#DiGi.Core.Create.SerializableObject_T_(thisSystem.Text.Json.Nodes.JsonObject).T 'DiGi\.Core\.Create\.SerializableObject\<T\>\(this System\.Text\.Json\.Nodes\.JsonObject\)\.T'); otherwise null\.
+
 <a name='DiGi.Core.Create.SerializableObjectMatches(thisSystem.Text.Json.Nodes.JsonNode,System.Func_System.Type,bool_,System.Threading.CancellationToken)'></a>
 
 ## Create\.SerializableObjectMatches\(this JsonNode, Func\<Type,bool\>, CancellationToken\) Method
@@ -1609,7 +1613,7 @@ The type for which to create the serialization constructor\.
 
 #### Returns
 [SerializationConstructor](DiGi.Core.Classes.md#DiGi.Core.Classes.SerializationConstructor 'DiGi\.Core\.Classes\.SerializationConstructor')  
-A [SerializationConstructor\(this Type\)](DiGi.Core.md#DiGi.Core.Create.SerializationConstructor(thisSystem.Type) 'DiGi\.Core\.Create\.SerializationConstructor\(this System\.Type\)') if successful; otherwise, `null`\.
+A [SerializationConstructor\(this Type\)](DiGi.Core.md#DiGi.Core.Create.SerializationConstructor(thisSystem.Type) 'DiGi\.Core\.Create\.SerializationConstructor\(this System\.Type\)') if successful; otherwise, `null`, also for an abstract type or an interface\.
 
 <a name='DiGi.Core.Create.SerializationMethodCollection(thisSystem.Type)'></a>
 

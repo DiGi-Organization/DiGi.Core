@@ -9,10 +9,10 @@ namespace DiGi.Core
     {
         /// <summary>Creates a serialization constructor for the specified type.</summary>
         /// <param name="type">The type for which to create the serialization constructor.</param>
-        /// <returns>A <see cref="SerializationConstructor"/> if successful; otherwise, <c>null</c>.</returns>
+        /// <returns>A <see cref="SerializationConstructor"/> if successful; otherwise, <c>null</c>, also for an abstract type or an interface.</returns>
         public static SerializationConstructor? SerializationConstructor(this System.Type? type)
         {
-            if (type == null || !typeof(ISerializableObject).IsAssignableFrom(type))
+            if (type == null || type.IsAbstract || !typeof(ISerializableObject).IsAssignableFrom(type))
             {
                 return null;
             }
